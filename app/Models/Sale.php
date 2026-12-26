@@ -116,6 +116,24 @@ class Sale extends Model
     }
 
     /**
+     * Profit = sales without tax, minus what the sold stock cost. Use together with withCost().
+     */
+    public const PROFIT_SQL = 'SUM(total_amount - tax_amount - COALESCE(costs.cost, 0))';
+
+    /**
+     * Adds each sale's stock cost as costs.cost, from the products' cost prices.
+     */
+    public function scopeWithCost($query)
+    {
+        $costs = SaleItem::query()
+            ->join('products', 'products.id', '=', 'sale_items.product_id')
+            ->selectRaw('sale_items.sale_id, SUM(sale_items.quantity * products.cost_price) as cost')
+            ->groupBy('sale_items.sale_id');
+
+        return $query->leftJoinSub($costs, 'costs', 'costs.sale_id', '=', 'sales.id');
+    }
+
+    /**
      * Scope a query to only include sales for a specific customer.
      */
     public function scopeForCustomer($query, $customerId)

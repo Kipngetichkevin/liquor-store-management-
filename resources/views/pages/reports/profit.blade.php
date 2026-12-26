@@ -2,18 +2,10 @@
 
 @section('title', 'Profit & Loss Report')
 
+@section('page-title', 'Profit & Loss Report')
+
 @section('content')
 <div class="p-6">
-    <!-- Header -->
-    <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Profit & Loss Report</h1>
-        <div class="flex items-center text-sm text-gray-600 dark:text-gray-400 mt-1">
-            <a href="{{ route('dashboard') }}" class="hover:text-blue-600 dark:hover:text-blue-400">Dashboard</a>
-            <span class="mx-2">/</span>
-            <span>Profit</span>
-        </div>
-    </div>
-
     <!-- Filter Card -->
     <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6 mb-6">
         <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4 flex items-center">
@@ -60,6 +52,7 @@
                         <th class="px-6 py-3">Sales Count</th>
                         <th class="px-6 py-3">Revenue (KSh)</th>
                         <th class="px-6 py-3">Tax (KSh)</th>
+                        <th class="px-6 py-3">Stock Cost (KSh)</th>
                         <th class="px-6 py-3">Profit (KSh)</th>
                     </tr>
                 </thead>
@@ -70,11 +63,12 @@
                         <td class="px-6 py-4">{{ $row->total_sales }}</td>
                         <td class="px-6 py-4">KSh {{ number_format($row->revenue, 2) }}</td>
                         <td class="px-6 py-4">KSh {{ number_format($row->tax, 2) }}</td>
-                        <td class="px-6 py-4">KSh {{ number_format($row->profit_before_tax, 2) }}</td>
+                        <td class="px-6 py-4">KSh {{ number_format($row->cost, 2) }}</td>
+                        <td class="px-6 py-4">KSh {{ number_format($row->profit, 2) }}</td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="5" class="px-6 py-4 text-center text-gray-500 dark:text-gray-400">
+                        <td colspan="6" class="px-6 py-4 text-center text-gray-500 dark:text-gray-400">
                             No data for this period.
                         </td>
                     </tr>
@@ -86,6 +80,7 @@
                         <td class="px-6 py-4">{{ $totals['sales'] }}</td>
                         <td class="px-6 py-4">KSh {{ number_format($totals['revenue'], 2) }}</td>
                         <td class="px-6 py-4">KSh {{ number_format($totals['tax'], 2) }}</td>
+                        <td class="px-6 py-4">KSh {{ number_format($totals['cost'], 2) }}</td>
                         <td class="px-6 py-4">KSh {{ number_format($totals['profit'], 2) }}</td>
                     </tr>
                 </tfoot>

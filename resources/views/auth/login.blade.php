@@ -6,10 +6,11 @@
     <title>Login - Liquor Management System</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 dark:bg-gray-900">
+<body style="background: linear-gradient(120deg, #7a1f4d, #b0306a 45%, #f08a3c)">
     <div class="min-h-screen flex items-center justify-center p-4">
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 w-full max-w-md">
             <div class="text-center mb-8">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center text-3xl" style="background:#f5a524">🍷</div>
                 <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Liquor Store</h1>
                 <p class="text-gray-600 dark:text-gray-400 mt-2">Sign in to manage your store</p>
             </div>
@@ -49,14 +50,11 @@
                 </div>
 
                 <button type="submit" 
-                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                        class="w-full bg-purple-800 hover:bg-purple-900 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
                     Sign In
                 </button>
             </form>
 
-            <div class="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
-                <p>Default: admin@example.com / password</p>
-            </div>
         </div>
     </div>
 </body>

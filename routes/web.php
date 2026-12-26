@@ -1,6 +1,4 @@
 <?php
-Route::get('/test', function() { return 'PHP is working!'; });
-
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
@@ -148,60 +146,13 @@ Route::middleware(['auth'])->group(function () {
     });
 });
 
-// ========== M-PESA ROUTES (PUBLIC) ==========
-Route::post('/mpesa/initiate', [App\Http\Controllers\MpesaController::class, 'initiate'])->name('mpesa.initiate');
+// ========== M-PESA ROUTES ==========
+// Only signed-in staff may start or check a payment. Safaricom itself calls the callback, so it has no sign-in.
+Route::middleware(['auth'])->group(function () {
+    Route::post('/mpesa/initiate', [App\Http\Controllers\MpesaController::class, 'initiate'])->name('mpesa.initiate');
+    Route::get('/mpesa/query/{id}', [App\Http\Controllers\MpesaController::class, 'query'])->name('mpesa.query');
+});
 Route::post('/mpesa/callback', [App\Http\Controllers\MpesaController::class, 'callback'])->name('mpesa.callback');
-Route::get('/mpesa/query/{id}', [App\Http\Controllers\MpesaController::class, 'query'])->name('mpesa.query');
-
-// Temporary test route (remove after testing)
-Route::get('/test-mpesa', function() {
-    $request = new \Illuminate\Http\Request();
-    $request->replace([
-        'phone' => '254708374149',
-        'amount' => 10,
-        'account_reference' => 'TEST001',
-        'transaction_desc' => 'Test payment',
-        'sale_id' => 1
-    ]);
-    $controller = app()->make('App\Http\Controllers\MpesaController');
-    return $controller->initiate($request);
-});
-
-// ========== CONNECTIVITY TEST ROUTE ==========
-Route::get('/test-connect', function() {
-    try {
-        $client = new \GuzzleHttp\Client(['timeout' => 30]);
-        $response = $client->get('https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials', [
-            'auth' => [env('MPESA_CONSUMER_KEY'), env('MPESA_CONSUMER_SECRET')]
-        ]);
-        return 'Connection successful: ' . $response->getBody();
-    } catch (\Exception $e) {
-        return 'Connection failed: ' . $e->getMessage();
-    }
-});
-
-// ========== DIRECT STK PUSH TEST ROUTE ==========
-Route::get('/test-stk', function() {
-    try {
-        $mpesaService = app()->make('App\Services\MpesaService');
-        $callbackUrl = env('MPESA_CALLBACK_URL');
-        $response = $mpesaService->stkPush(
-            '254708374149',
-            10,
-            'TEST001',
-            'Test payment',
-            $callbackUrl
-        );
-        return response()->json(['success' => true, 'data' => $response]);
-    } catch (\Exception $e) {
-        return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
-    }
-});
-
-// ========== TEST ROUTE FOR CSRF STATUS ==========
-Route::post('/test-no-csrf', function() {
-    return response()->json(['message' => 'Success']);
-});
 
 // Fallback route
 Route::fallback(function () {

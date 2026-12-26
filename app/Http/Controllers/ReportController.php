@@ -31,7 +31,7 @@ class ReportController extends Controller
             )
             ->leftJoin('sale_items', 'products.id', '=', 'sale_items.product_id')
             ->leftJoin('sales', 'sale_items.sale_id', '=', 'sales.id')
-            ->whereBetween('sales.created_at', [$start, $end])
+            ->whereBetween('sales.created_at', [$start, $end . ' 23:59:59'])
             ->orWhereNull('sales.id')
             ->groupBy('products.id', 'products.name', 'products.sku')
             ->orderByDesc('total_quantity')
@@ -54,7 +54,8 @@ class ReportController extends Controller
         $start = $request->get('start', now()->subMonth()->toDateString());
         $end   = $request->get('end', now()->toDateString());
 
-        $query = Sale::whereBetween('created_at', [$start, $end])
+        $query = Sale::withCost()
+                     ->whereBetween('created_at', [$start, $end . ' 23:59:59'])
                      ->where('status', 'completed')
                      ->select(
                          DB::raw($group === 'day' ? 'DATE(created_at) as period' :
@@ -62,7 +63,8 @@ class ReportController extends Controller
                          DB::raw('COUNT(*) as total_sales'),
                          DB::raw('SUM(total_amount) as revenue'),
                          DB::raw('SUM(tax_amount) as tax'),
-                         DB::raw('SUM(total_amount - tax_amount) as profit_before_tax')
+                         DB::raw('SUM(COALESCE(costs.cost, 0)) as cost'),
+                         DB::raw(Sale::PROFIT_SQL . ' as profit')
                      )
                      ->groupBy('period')
                      ->orderBy('period');
@@ -73,7 +75,8 @@ class ReportController extends Controller
             'sales'   => $data->sum('total_sales'),
             'revenue' => $data->sum('revenue'),
             'tax'     => $data->sum('tax'),
-            'profit'  => $data->sum('profit_before_tax'),
+            'cost'    => $data->sum('cost'),
+            'profit'  => $data->sum('profit'),
         ];
 
         $breadcrumbs = [

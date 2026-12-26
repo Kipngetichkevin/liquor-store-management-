@@ -8,9 +8,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>.main-content { transition: margin-left 0.3s ease-in-out; }</style>
+    @include('layouts.theme')
     @stack('styles')
 </head>
-<body class="bg-gray-50 dark:bg-gray-900 font-sans antialiased">
+<body class="font-sans antialiased">
     <div class="flex h-screen">
         @include('layouts.sidebar')
         <div id="mainContent" class="flex-1 flex flex-col overflow-hidden transition-all duration-300">

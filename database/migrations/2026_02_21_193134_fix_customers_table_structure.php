@@ -112,18 +112,15 @@ return new class extends Migration
             }
             
             // Add indexes if they don't exist
-            $sm = Schema::getConnection()->getDoctrineSchemaManager();
-            $indexes = $sm->listTableIndexes('customers');
-            
-            if (!array_key_exists('customers_customer_code_email_phone_index', $indexes)) {
+            if (!Schema::hasIndex('customers', ['customer_code', 'email', 'phone'])) {
                 $table->index(['customer_code', 'email', 'phone']);
             }
             
-            if (!array_key_exists('customers_tier_index', $indexes)) {
+            if (!Schema::hasIndex('customers', ['tier'])) {
                 $table->index('tier');
             }
             
-            if (!array_key_exists('customers_total_spent_index', $indexes)) {
+            if (!Schema::hasIndex('customers', ['total_spent'])) {
                 $table->index('total_spent');
             }
         });

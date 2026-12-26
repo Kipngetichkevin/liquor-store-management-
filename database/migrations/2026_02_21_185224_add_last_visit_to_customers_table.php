@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::table('customers', function (Blueprint $table) {
             if (!Schema::hasColumn('customers', 'last_visit')) {
-                $table->date('last_visit')->nullable()->after('total_visits');
+                $table->date('last_visit')->nullable();
             }
         });
     }

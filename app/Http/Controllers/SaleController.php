@@ -134,12 +134,12 @@ class SaleController extends Controller
             ->orderBy('sale_id')
             ->get();
 
-        $dailySummary = Sale::select(
+        $dailySummary = Sale::withCost()->select(
                 DB::raw('DATE(created_at) as date'),
                 DB::raw('COUNT(*) as transactions'),
                 DB::raw('SUM(total_amount) as revenue'),
                 DB::raw('SUM(tax_amount) as tax'),
-                DB::raw('SUM(total_amount - tax_amount) as profit_before_tax')
+                DB::raw(Sale::PROFIT_SQL . ' as profit')
             )
             ->whereDate('created_at', '>=', $startDate)
             ->whereDate('created_at', '<=', $endDate)
@@ -148,17 +148,9 @@ class SaleController extends Controller
             ->orderBy('date')
             ->get();
 
-        $totalRevenue = $items->sum(fn($item) => $item->subtotal);
-        $totalTax     = $items->sum(function ($item) {
-            $saleTotal = $item->sale->total_amount;
-            $saleTax   = $item->sale->tax_amount;
-            return $saleTotal > 0 ? ($item->subtotal / $saleTotal) * $saleTax : 0;
-        });
-        $totalProfit  = $items->sum(function ($item) {
-            $sellingPrice = $item->unit_price;
-            $costPrice    = $item->product->cost_price ?? 0;
-            return ($sellingPrice - $costPrice) * $item->quantity;
-        });
+        $totalRevenue = $dailySummary->sum('revenue');
+        $totalTax     = $dailySummary->sum('tax');
+        $totalProfit  = $dailySummary->sum('profit');
 
         $breadcrumbs = [
             ['title' => 'Dashboard', 'url' => route('dashboard')],
@@ -213,7 +205,7 @@ class SaleController extends Controller
 
             $saleTotal = $item->sale->total_amount;
             $saleTax   = $item->sale->tax_amount;
-            $itemTax   = $saleTotal > 0 ? ($item->subtotal / $saleTotal) * $saleTax : 0;
+            $itemTax   = $saleTotal > 0 ? ($item->total_price / $saleTotal) * $saleTax : 0;
 
             $data[] = [
                 date('Y-m-d', strtotime($item->sale->created_at)),
@@ -234,7 +226,7 @@ class SaleController extends Controller
         $totalTax    = $items->sum(function ($item) {
             $saleTotal = $item->sale->total_amount;
             $saleTax   = $item->sale->tax_amount;
-            return $saleTotal > 0 ? ($item->subtotal / $saleTotal) * $saleTax : 0;
+            return $saleTotal > 0 ? ($item->total_price / $saleTotal) * $saleTax : 0;
         });
 
         $data[] = ['', '', '', '', '', '', 'TOTAL:',
@@ -280,12 +272,12 @@ class SaleController extends Controller
             ->orderBy('created_at', 'desc')
             ->get();
 
-        $dailyBreakdown = Sale::select(
+        $dailyBreakdown = Sale::withCost()->select(
                 DB::raw('DATE(created_at) as date'),
                 DB::raw('COUNT(*) as transactions'),
                 DB::raw('SUM(total_amount) as revenue'),
                 DB::raw('SUM(tax_amount) as tax'),
-                DB::raw('SUM(total_amount - tax_amount) as profit_before_tax')
+                DB::raw(Sale::PROFIT_SQL . ' as profit')
             )
             ->whereMonth('created_at', $month)
             ->whereYear('created_at', $year)
@@ -296,7 +288,7 @@ class SaleController extends Controller
 
         $totalRevenue = $sales->sum('total_amount');
         $totalTax     = $sales->sum('tax_amount');
-        $totalProfit  = $dailyBreakdown->sum('profit_before_tax');
+        $totalProfit  = $dailyBreakdown->sum('profit');
 
         $summary = [
             'total_sales'      => $sales->count(),
@@ -333,12 +325,12 @@ class SaleController extends Controller
         $month = (int) $request->get('month', date('n'));
         $year  = (int) $request->get('year', date('Y'));
 
-        $dailyBreakdown = Sale::select(
+        $dailyBreakdown = Sale::withCost()->select(
                 DB::raw('DATE(created_at) as date'),
                 DB::raw('COUNT(*) as transactions'),
                 DB::raw('SUM(total_amount) as revenue'),
                 DB::raw('SUM(tax_amount) as tax'),
-                DB::raw('SUM(total_amount - tax_amount) as profit_before_tax')
+                DB::raw(Sale::PROFIT_SQL . ' as profit')
             )
             ->whereMonth('created_at', $month)
             ->whereYear('created_at', $year)
@@ -350,21 +342,21 @@ class SaleController extends Controller
         $cumulativeProfit = 0;
         $data = [];
         foreach ($dailyBreakdown as $day) {
-            $cumulativeProfit += $day->profit_before_tax;
+            $cumulativeProfit += $day->profit;
             $data[] = [
                 date('Y-m-d', strtotime($day->date)),
                 date('l', strtotime($day->date)),
                 $day->transactions,
                 number_format($day->revenue, 2),
                 number_format($day->tax, 2),
-                number_format($day->profit_before_tax, 2),
+                number_format($day->profit, 2),
                 number_format($cumulativeProfit, 2),
             ];
         }
 
         $totalRevenue = $dailyBreakdown->sum('revenue');
         $totalTax     = $dailyBreakdown->sum('tax');
-        $totalProfit  = $dailyBreakdown->sum('profit_before_tax');
+        $totalProfit  = $dailyBreakdown->sum('profit');
 
         $headers = [
             'Date', 'Day', 'Transactions', 'Revenue (KSh)',

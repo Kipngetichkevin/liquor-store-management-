@@ -20,20 +20,33 @@
             </div>
 
             <!-- Products Container -->
-            <div id="products-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-96 overflow-y-auto p-2">
+            <div id="products-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 overflow-y-auto p-2" style="max-height: 60vh">
+                @php
+                    $looks = [
+                        'whisk' => ['#b45309', 'fa-glass-whiskey'], 'vodka' => ['#0369a1', 'fa-cocktail'], 'wine' => ['#9f1239', 'fa-wine-glass-alt'],
+                        'beer' => ['#a16207', 'fa-beer'], 'rum' => ['#c2410c', 'fa-wine-bottle'], 'gin' => ['#0f766e', 'fa-glass-martini-alt'],
+                        'brandy' => ['#7c2d12', 'fa-wine-bottle'], 'tequila' => ['#4d7c0f', 'fa-lemon'], 'soft' => ['#be185d', 'fa-glass-whiskey'], 'non-alcoholic' => ['#be185d', 'fa-glass-whiskey'],
+                    ];
+                @endphp
                 @foreach($products as $product)
-                    <div class="product-card border rounded-lg p-4 hover:shadow-md transition {{ $product->stock_quantity <= 0 ? 'opacity-50 bg-gray-100 dark:bg-gray-700' : '' }}"
+                    @php
+                        [$tone, $icon] = collect($looks)->first(fn ($look, $word) => str_starts_with(strtolower($product->category->name ?? ''), $word), ['#5b21b6', 'fa-wine-bottle']);
+                    @endphp
+                    <div style="--tone: {{ $tone }}" class="product-card rounded-lg p-4 hover:shadow-md transition {{ $product->stock_quantity <= 0 ? 'opacity-50 bg-gray-100 dark:bg-gray-700' : '' }}"
                          data-id="{{ $product->id }}"
                          data-name="{{ strtolower($product->name) }}"
                          data-sku="{{ strtolower($product->sku ?? '') }}"
                          data-price="{{ $product->price }}"
                          data-stock="{{ $product->stock_quantity }}">
                         <div class="flex justify-between items-start">
-                            <div>
-                                <h4 class="font-semibold text-gray-800 dark:text-white">{{ $product->name }}</h4>
-                                <p class="text-sm text-gray-500 dark:text-gray-400">{{ $product->sku ?? 'No SKU' }}</p>
+                            <div class="flex items-start">
+                                <span class="product-icon w-10 h-10 mr-3 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fas {{ $icon }}"></i></span>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 dark:text-white">{{ $product->name }}</h4>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">{{ $product->category->name ?? ($product->sku ?? 'No SKU') }}</p>
+                                </div>
                             </div>
-                            <span class="text-lg font-bold text-blue-600 dark:text-blue-400">KSh {{ number_format($product->price, 2) }}</span>
+                            <span class="ml-2 whitespace-nowrap text-lg font-bold text-blue-600 dark:text-blue-400">KSh {{ number_format($product->price, fmod($product->price, 1) ? 2 : 0) }}</span>
                         </div>
                         <div class="mt-2 flex justify-between items-center">
                             <span class="text-sm {{ $product->stock_quantity <= 0 ? 'text-red-600 dark:text-red-400' : 'text-gray-600 dark:text-gray-400' }}">

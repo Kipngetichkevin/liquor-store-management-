@@ -9,14 +9,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('sale_items', function (Blueprint $table) {
-            $table->decimal('subtotal', 12, 2)->default(0)->after('unit_price');
+            // The migration before this one already adds the column on a new install.
+            if (!Schema::hasColumn('sale_items', 'subtotal')) {
+                $table->decimal('subtotal', 12, 2)->default(0)->after('unit_price');
+            }
         });
     }
 
     public function down(): void
     {
-        Schema::table('sale_items', function (Blueprint $table) {
-            $table->dropColumn('subtotal');
-        });
+        // The migration before this one removes the column.
     }
 };

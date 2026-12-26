@@ -8,6 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // create_liquor_store_tables makes this table on a new install; later migrations add the extra columns.
+        if (Schema::hasTable('customers')) {
+            return;
+        }
+
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
             $table->string('customer_code')->unique();
@@ -45,6 +50,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('customers');
+        // create_liquor_store_tables drops the table.
     }
 };

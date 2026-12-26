@@ -6,7 +6,7 @@
 <!-- Dashboard Content -->
 <div class="p-6">
     <!-- Page Header -->
-    <div class="mb-6">
+    <div class="hero rounded-2xl p-6 mb-6 shadow-lg">
         <div class="flex justify-between items-center">
             <div>
                 <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Dashboard Overview</h1>
@@ -24,7 +24,7 @@
     <!-- Summary Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         <!-- Total Products Card -->
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+        <div class="kpi kpi-violet bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-gray-500 dark:text-gray-300 text-sm font-medium mb-1">Total Products</p>
@@ -34,7 +34,7 @@
                         <span id="activeProducts">{{ $activeProducts }}</span> Active
                     </p>
                 </div>
-                <div class="p-4 bg-blue-100 dark:bg-blue-900 rounded-xl">
+                <div class="kpi-icon p-4 rounded-xl">
                     <i class="fas fa-wine-bottle text-blue-600 dark:text-blue-400 text-2xl"></i>
                 </div>
             </div>
@@ -47,14 +47,14 @@
         </div>
 
         <!-- Categories Card -->
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+        <div class="kpi kpi-teal bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-gray-500 dark:text-gray-300 text-sm font-medium mb-1">Categories</p>
                     <h3 class="text-3xl font-bold text-gray-800 dark:text-white">{{ $totalCategories }}</h3>
                     <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">Product groups</p>
                 </div>
-                <div class="p-4 bg-green-100 dark:bg-green-900 rounded-xl">
+                <div class="kpi-icon p-4 rounded-xl">
                     <i class="fas fa-tags text-green-600 dark:text-green-400 text-2xl"></i>
                 </div>
             </div>
@@ -67,16 +67,16 @@
         </div>
 
         <!-- Today's Sales Card -->
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+        <div class="kpi kpi-wine bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-gray-500 dark:text-gray-300 text-sm font-medium mb-1">Today's Sales</p>
-                    <h3 class="text-3xl font-bold text-gray-800 dark:text-white">KSh {{ number_format($todayRevenue, 2) }}</h3>
+                    <h3 class="text-2xl font-bold text-gray-800 dark:text-white whitespace-nowrap">KSh {{ number_format($todayRevenue) }}</h3>
                     <p class="text-gray-600 dark:text-gray-400 text-sm mt-1">
                         <span id="todaySales">{{ $todaySales }}</span> Transactions
                     </p>
                 </div>
-                <div class="p-4 bg-purple-100 dark:bg-purple-900 rounded-xl">
+                <div class="kpi-icon p-4 rounded-xl">
                     <i class="fas fa-shopping-cart text-purple-600 dark:text-purple-400 text-2xl"></i>
                 </div>
             </div>
@@ -89,7 +89,7 @@
         </div>
 
         <!-- Low Stock Alert Card -->
-        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
+        <div class="kpi kpi-coral bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-gray-500 dark:text-gray-300 text-sm font-medium mb-1">Low Stock Items</p>
@@ -98,7 +98,7 @@
                         <i class="fas fa-exclamation-triangle mr-1"></i> Needs attention
                     </p>
                 </div>
-                <div class="p-4 bg-red-100 dark:bg-red-900 rounded-xl">
+                <div class="kpi-icon p-4 rounded-xl">
                     <i class="fas fa-exclamation text-red-600 dark:text-red-400 text-2xl"></i>
                 </div>
             </div>
@@ -213,10 +213,10 @@
 <script>
     // Chart colors for dark/light mode
     const getChartColors = () => {
-        const isDark = document.documentElement.classList.contains('dark');
+        const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         return {
             backgroundColors: [
-                '#3B82F6', '#10B981', '#8B5CF6', '#F59E0B', '#EF4444',
+                '#6d28d9', '#0f9f8f', '#b0306a', '#f5a524', '#ef5b4c',
                 '#EC4899', '#14B8A6', '#F97316', '#84CC16', '#06B6D4'
             ],
             borderColor: isDark ? '#374151' : '#E5E7EB',
@@ -235,8 +235,8 @@
             datasets: [{
                 data: @json($categoryCounts),
                 backgroundColor: colors.backgroundColors,
-                borderColor: colors.borderColor,
-                borderWidth: 1
+                borderColor: '#fff',
+                borderWidth: 2
             }]
         };
         
@@ -303,8 +303,10 @@
                 datasets: [{
                     label: 'Revenue (KSh)',
                     data: revenues,
-                    borderColor: '#3B82F6',
-                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderColor: '#b0306a',
+                    backgroundColor: 'rgba(240, 138, 60, 0.25)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#f5a524',
                     tension: 0.4,
                     fill: true
                 }]
@@ -340,7 +342,7 @@
     window.changeChartType = function(type) {
         initCategoryChart(type);
         // Update button states
-        const buttons = document.querySelectorAll('#categoryChart').parentElement.previousElementSibling.querySelectorAll('button');
+        const buttons = document.querySelector('#categoryChart').parentElement.previousElementSibling.querySelectorAll('button');
         buttons.forEach(btn => {
             if (btn.textContent.toLowerCase() === type) {
                 btn.className = 'px-3 py-1 text-sm bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400 rounded-lg';

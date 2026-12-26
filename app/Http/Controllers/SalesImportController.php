@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
-use OpenSpout\Reader\Common\Creator\ReaderEntityFactory;
+use OpenSpout\Reader\XLSX\Reader;
 
 class SalesImportController extends Controller
 {
@@ -131,7 +131,7 @@ class SalesImportController extends Controller
      */
     private function processExcelFile($file, $period)
     {
-        $reader = ReaderEntityFactory::createXLSXReader();
+        $reader = new Reader();
         $reader->open($file->getRealPath());
 
         $allDailyData = [];
@@ -163,7 +163,7 @@ class SalesImportController extends Controller
 
                     $mapping = $this->detectSalesColumns($headers);
 
-                    if (!$mapping['product'] || !$mapping['sell'] || !$mapping['price']) {
+                    if (!isset($mapping['product'], $mapping['sell'], $mapping['price'])) {
                         \Log::warning('Missing required columns in sheet: ' . $sheetName, [
                             'headers' => $headers,
                             'mapping' => $mapping
@@ -325,7 +325,7 @@ class SalesImportController extends Controller
             // Additions detection
             if (strpos($headerLower, 'add') !== false || 
                 strpos($headerLower, 'received') !== false ||
-                strpos($headerLower, 'in') !== false) {
+                $headerLower === 'in') {
                 $mapping['add'] = $index;
             }
             

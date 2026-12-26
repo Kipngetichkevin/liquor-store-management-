@@ -84,7 +84,7 @@
                             <td class="px-6 py-4">{{ $day->transactions }}</td>
                             <td class="px-6 py-4 font-medium">KSh {{ number_format($day->revenue, 2) }}</td>
                             <td class="px-6 py-4">KSh {{ number_format($day->tax, 2) }}</td>
-                            <td class="px-6 py-4 text-green-600 dark:text-green-400">KSh {{ number_format($day->profit_before_tax, 2) }}</td>
+                            <td class="px-6 py-4 text-green-600 dark:text-green-400">KSh {{ number_format($day->profit, 2) }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -126,7 +126,7 @@
                             $totalProfit = $profitPerUnit * $item->quantity;
                             $saleTotal = $item->sale->total_amount;
                             $saleTax = $item->sale->tax_amount;
-                            $itemTax = $saleTotal > 0 ? ($item->subtotal / $saleTotal) * $saleTax : 0;
+                            $itemTax = $saleTotal > 0 ? ($item->total_price / $saleTotal) * $saleTax : 0;
                         @endphp
                         <tr class="bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600">
                             <td class="px-6 py-3">{{ date('d/m/Y', strtotime($item->sale->created_at)) }}</td>
@@ -168,7 +168,7 @@
         });
         
         const revenue = dailyData.map(item => parseFloat(item.revenue) || 0);
-        const profit = dailyData.map(item => parseFloat(item.profit_before_tax) || 0);
+        const profit = dailyData.map(item => parseFloat(item.profit) || 0);
         
         new Chart(ctx, {
             type: 'line',
@@ -178,16 +178,18 @@
                     {
                         label: 'Revenue',
                         data: revenue,
-                        borderColor: '#3B82F6',
-                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderColor: '#6d28d9',
+                        backgroundColor: 'rgba(109, 40, 217, 0.15)',
+                        borderWidth: 3,
                         tension: 0.4,
                         fill: true
                     },
                     {
                         label: 'Profit',
                         data: profit,
-                        borderColor: '#10B981',
-                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderColor: '#f08a3c',
+                        backgroundColor: 'rgba(240, 138, 60, 0.35)',
+                        borderWidth: 3,
                         tension: 0.4,
                         fill: true
                     }

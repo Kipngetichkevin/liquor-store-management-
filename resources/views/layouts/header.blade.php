@@ -1,18 +1,18 @@
 <!-- Header -->
-<nav class="bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700 fixed top-0 right-0 left-0 z-30 px-4 py-3">
+<nav class="app-bar fixed top-0 right-0 left-0 z-50 px-4 py-3">
     <div class="flex items-center justify-between">
         <!-- Left: Sidebar toggle button (visible on all screens) + brand -->
         <div class="flex items-center">
             <button type="button" 
-                    class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700"
+                    class="app-bar-btn p-2 rounded-lg"
                     onclick="toggleSidebar()">
                 <i class="fas fa-bars text-xl"></i>
             </button>
             <a href="{{ route('dashboard') }}" class="flex items-center ml-2">
-                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
-                    <i class="fas fa-wine-bottle text-white text-sm"></i>
+                <div class="brand-mark w-8 h-8 rounded-lg flex items-center justify-center mr-3">
+                    <i class="fas fa-wine-bottle text-sm"></i>
                 </div>
-                <span class="text-xl font-bold text-gray-800 dark:text-white hidden md:inline">LiquorMS</span>
+                <span class="app-brand text-xl font-bold hidden md:inline">LiquorMS</span>
             </a>
         </div>
 
@@ -29,12 +29,12 @@
         <!-- Right: User menu and notifications -->
         <div class="flex items-center space-x-3">
             <!-- Search button (mobile only) -->
-            <button type="button" class="md:hidden p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700">
+            <button type="button" class="md:hidden app-bar-btn p-2 rounded-lg">
                 <i class="fas fa-search"></i>
             </button>
             <!-- Notifications -->
             <div class="relative">
-                <button type="button" class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-700" onclick="toggleNotifications()">
+                <button type="button" class="app-bar-btn p-2 rounded-lg" onclick="toggleNotifications()">
                     <i class="fas fa-bell"></i>
                     <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">0</span>
                 </button>

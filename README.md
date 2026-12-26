@@ -1,6 +1,6 @@
 # 🍷 Liquor Store Management System
 
-A **Laravel** web app for running a liquor store end to end – **POS checkout with M-Pesa STK Push**, stock control, purchase orders, suppliers, customer loyalty, user roles and sales/profit reports.
+A **Laravel** web app for running a liquor store end to end – **POS checkout**, stock control, purchase orders, suppliers, customer loyalty, user roles and sales/profit reports.
 
 ![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?logo=laravel&logoColor=white)
@@ -16,7 +16,7 @@ A **Laravel** web app for running a liquor store end to end – **POS checkout w
 - Cart-based **POS checkout** with product search
 - **Customer lookup, selection and quick-add** at the till
 - Records **amount paid and change**, with **printable receipts**
-- **M-Pesa STK Push** payments – M-Pesa receipt number stored against each sale
+- **M-Pesa STK Push** – the payment service is written but not yet connected to the checkout screen
 
 ### 📦 Inventory & purchasing
 - **Products and categories** with SKU, status and stock fields
@@ -30,7 +30,7 @@ A **Laravel** web app for running a liquor store end to end – **POS checkout w
 
 ### 📊 Dashboard & reports
 - Dashboard with **live stats, charts, recent activity and quick actions**
-- **Daily, weekly and monthly sales reports**, **profit report** and **export**
+- **Daily, weekly and monthly sales reports**, **profit report** (after tax and stock cost) and **export**
 
 ### 🔐 Users & security
 - **Role and permission management** (permission tables)
@@ -47,7 +47,7 @@ A **Laravel** web app for running a liquor store end to end – **POS checkout w
 | Backend | Laravel (PHP) |
 | Views | Blade |
 | Database | MySQL |
-| Payments | Safaricom M-Pesa Daraja (STK Push) |
+| Payments | Cash, card and mobile money records; Safaricom M-Pesa Daraja (STK Push) in progress |
 | Access control | Roles & permissions |
 
 ---
@@ -60,18 +60,29 @@ cd liquor-store-management-
 composer install
 cp .env.example .env
 php artisan key:generate
-# set DB_* and M-Pesa (Daraja sandbox) values in .env, then:
+# create an empty MySQL database and set the DB_* values in .env, then:
 php artisan migrate
+php artisan db:seed      # example products, and an admin login whose password is shown once
 php artisan serve
 ```
 
-Open `http://localhost:8000` and log in.
+Needs PHP 8.2 to 8.4 and MySQL or MariaDB.
+
+Open `http://localhost:8000` and sign in with the email and password that `db:seed` printed. Change the password under **My Profile**.
 
 ---
 
 ## 📸 Screenshots
 
-_Coming soon – POS checkout, dashboard, stock and reports._
+All data shown is made up.
+
+| Dashboard | Point of sale |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Point of sale](docs/screenshots/pos.png) |
+| **Stock levels** | **Weekly sales** |
+| ![Stock levels](docs/screenshots/inventory.png) | ![Weekly sales](docs/screenshots/weekly.png) |
+| **Profit and loss** | |
+| ![Profit and loss](docs/screenshots/profit.png) | |
 
 ---
 

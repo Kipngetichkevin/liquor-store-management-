@@ -63,13 +63,13 @@
         <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl shadow-lg p-6 text-white">
             <p class="text-purple-100 mb-1">Profit</p>
             <p class="text-3xl font-bold">KSh {{ number_format($summary['total_profit'] ?? 0, 0) }}</p>
-            <p class="text-purple-200 text-sm mt-2">after tax</p>
+            <p class="text-purple-200 text-sm mt-2">after tax and stock cost</p>
         </div>
     </div>
 
     <!-- Stacked Bar Chart -->
     <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">Daily Revenue Breakdown (Profit + Tax)</h3>
+        <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">Daily Profit and Tax</h3>
         <div class="h-96">
             <canvas id="dailyChart"></canvas>
         </div>
@@ -125,7 +125,7 @@
                             <td class="px-4 py-2 text-right">{{ $day->transactions }}</td>
                             <td class="px-4 py-2 text-right font-medium">KSh {{ number_format($day->revenue, 0) }}</td>
                             <td class="px-4 py-2 text-right">KSh {{ number_format($day->tax, 0) }}</td>
-                            <td class="px-4 py-2 text-right text-green-600">KSh {{ number_format($day->profit_before_tax, 0) }}</td>
+                            <td class="px-4 py-2 text-right text-green-600">KSh {{ number_format($day->profit, 0) }}</td>
                         </tr>
                     @empty
                         <tr>
@@ -150,7 +150,7 @@
             return date('d M', strtotime($date));
         })->filter());
         
-        const profitData = @json($dailyBreakdown->pluck('profit_before_tax')->map(function($value) {
+        const profitData = @json($dailyBreakdown->pluck('profit')->map(function($value) {
             return floatval($value);
         }));
         
