@@ -21,7 +21,7 @@ npm run css
 # Only what the app needs: no .env, no database file, no uploads, no tests.
 cp -r app config routes artisan composer.json composer.lock "$STAGE/www/"
 cp bootstrap/*.php "$STAGE/www/bootstrap/"
-cp -r resources/views "$STAGE/www/resources/"
+cp -r resources/views resources/google-sheet.js "$STAGE/www/resources/"
 mkdir "$STAGE/www/database" && cp -r database/migrations database/seeders database/factories "$STAGE/www/database/"
 (cd public && cp -r assets images favicon.ico index.php robots.txt "$STAGE/www/public/")
 composer install --working-dir="$STAGE/www" --no-dev --no-interaction --no-progress --optimize-autoloader

@@ -13,6 +13,7 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\GoogleSheetController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SetupController;
 
@@ -161,6 +162,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
     Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
     Route::post('/settings/mpesa-check', [SettingController::class, 'check'])->name('settings.mpesa-check');
+    Route::get('/settings/google-sheet', [GoogleSheetController::class, 'show'])->name('settings.sheet');
+    Route::post('/settings/google-sheet', [GoogleSheetController::class, 'connect'])->name('settings.sheet.connect');
+    Route::post('/settings/google-sheet/send', [GoogleSheetController::class, 'send'])->name('settings.sheet.send');
+    Route::post('/settings/google-sheet/disconnect', [GoogleSheetController::class, 'disconnect'])->name('settings.sheet.disconnect');
 });
 Route::post('/mpesa/callback', [App\Http\Controllers\MpesaController::class, 'callback'])->name('mpesa.callback');
 

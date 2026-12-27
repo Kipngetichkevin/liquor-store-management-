@@ -76,6 +76,10 @@ Open `http://localhost:8000` and sign in with the email and password that `db:se
 
 Sign in as an admin, open **Settings** and enter the till number. That is enough for typed M-Pesa codes. Payment requests also need the store number, consumer key, consumer secret and passkey that Safaricom gives the till's owner on [Daraja](https://developer.safaricom.co.ke). They are stored encrypted in the database. Never put them in the code.
 
+### Google Sheet backup
+
+Off until an admin connects it under **Settings → Google Sheet backup**. Sales, items sold, daily totals, stock and stock changes are then copied to the owner's own sheet about once a minute, one way only. With no internet, changes wait and are sent later. On a website, run Laravel's scheduler from cron. Tested against a simulated Google Sheet.
+
 ### Windows installer
 
 The whole system also installs on one Windows 10 or 11 PC, with no PHP, MySQL or internet needed. `desktop/build.sh` builds the installer on Linux or WSL. The shop's data is kept in `%LOCALAPPDATA%\LiquorStore`, with a backup each day the app is opened.

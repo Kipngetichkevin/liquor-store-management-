@@ -18,10 +18,10 @@
 #define TITLE L"Liquor Store"
 #define WM_TRAY (WM_APP + 1)
 #define PATH_LEN 1024
-enum { ID_OPEN = 1, ID_DATA, ID_EXIT, TIMER_SERVER = 1 };
+enum { ID_OPEN = 1, ID_DATA, ID_EXIT, TIMER_SERVER = 1, TIMER_SHEET };
 
 static WCHAR root[PATH_LEN], data[PATH_LEN];
-static HANDLE job, server;
+static HANDLE job, server, sheet;
 static NOTIFYICONDATAW tray;
 static UINT taskbarCreated;
 
@@ -133,6 +133,10 @@ static LRESULT CALLBACK proc(HWND window, UINT message, WPARAM w, LPARAM l)
         return 0;
     case WM_TIMER:
         if (w == TIMER_SERVER && !running(server)) startServer();
+        if (w == TIMER_SHEET && !running(sheet)) { /* on its own, so the till never waits for Google */
+            if (sheet) CloseHandle(sheet);
+            sheet = php(L"artisan sheet:sync", L"", L"google-sheet.log");
+        }
         return 0;
     case WM_DESTROY:
         Shell_NotifyIconW(NIM_DELETE, &tray);
@@ -211,6 +215,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, PWSTR args, int show
     wcscpy(tray.szTip, L"Liquor Store is running");
     Shell_NotifyIconW(NIM_ADD, &tray);
     SetTimer(window, TIMER_SERVER, 5000, NULL);
+    SetTimer(window, TIMER_SHEET, 60 * 1000, NULL);
 
     openApp();
 

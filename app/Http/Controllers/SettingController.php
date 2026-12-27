@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\MpesaPayment;
 use App\Models\Setting;
+use App\Services\GoogleSheet;
 use App\Services\MpesaException;
 use App\Services\MpesaService;
 use App\Traits\RoleCheckTrait;
@@ -26,6 +27,7 @@ class SettingController extends Controller
             // The keys themselves never go back to the screen, only whether there is one.
             'saved' => collect(MpesaService::KEYS)->mapWithKeys(fn ($key) => [$key => filled(Setting::read("mpesa_$key"))]),
             'ready' => MpesaService::ready(),
+            'sheet' => GoogleSheet::connected(),
             'unused' => MpesaPayment::with('user')->where('status', 'paid')->whereNull('sale_id')->latest()->limit(20)->get(),
         ]);
     }

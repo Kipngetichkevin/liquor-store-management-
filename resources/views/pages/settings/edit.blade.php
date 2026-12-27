@@ -17,6 +17,12 @@
         <div class="p-4 bg-red-100 border border-red-300 text-red-700 rounded-lg">{{ $errors->first() }}</div>
     @endif
 
+    <a href="{{ route('settings.sheet') }}" class="{{ $card }} flex items-center justify-between hover:shadow-xl transition">
+        <span><span class="block text-lg font-semibold">Google Sheet backup</span>
+        <span class="{{ $hint }}">{{ $sheet ? 'Connected. Sales and stock are copied to your sheet.' : 'Keep your own copy of sales and stock in your Google account.' }}</span></span>
+        <i class="fas fa-chevron-right text-green-700" aria-hidden="true"></i>
+    </a>
+
     <form method="POST" action="{{ route('settings.update') }}" class="space-y-6" autocomplete="off">
         @csrf
         <section class="{{ $card }}">

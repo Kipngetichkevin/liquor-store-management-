@@ -35,6 +35,9 @@
                     @hasSection('page-subtitle')<p class="text-gray-600 dark:text-gray-300 mb-6">@yield('page-subtitle')</p>@endif
                     @if(session('success'))<div class="mb-6 p-4 bg-green-100 border border-green-300 text-green-700 rounded-lg dark:bg-green-900/30 dark:border-green-800 dark:text-green-400"><div class="flex items-center"><i class="fas fa-check-circle mr-3"></i><span>{{ session('success') }}</span></div></div>@endif
                     @if(session('error'))<div class="mb-6 p-4 bg-red-100 border border-red-300 text-red-700 rounded-lg dark:bg-red-900/30 dark:border-red-800 dark:text-red-400"><div class="flex items-center"><i class="fas fa-exclamation-circle mr-3"></i><span>{{ session('error') }}</span></div></div>@endif
+                    @if(auth()->user()?->isAdmin() && Illuminate\Support\Facades\DB::table('sheet_changes')->where('created_at', '<', now()->subDay())->exists())
+                        <a href="{{ route('settings.sheet') }}" class="block mb-6 p-4 bg-yellow-100 border border-yellow-400 text-yellow-900 rounded-lg">Some sales have not reached your Google Sheet for more than a day. Click here to see why.</a>
+                    @endif
                     @yield('content')
                 </div>
             </main>
