@@ -89,7 +89,7 @@ Off until an admin connects it under **Settings → Google Sheet backup**. Daily
 
 ### Windows installer
 
-The whole system also installs on one Windows 10 or 11 PC, with no PHP, MySQL or internet needed. `desktop/build.sh` builds the installer on Linux or WSL. The shop's data is kept in `%LOCALAPPDATA%\LiquorStore`, with a backup each day the app is opened.
+The whole system also installs on one Windows 10 or 11 PC, with no PHP, MySQL or internet needed. The installer asks for the shop name, till number and the owner's sign-in, or brings in the data of an older copy, and sets everything up. `desktop/build.sh` builds the installer on Linux or WSL. The shop's data is kept in `%LOCALAPPDATA%\LiquorStore`, with a backup each day the app is opened.
 
 ### Changing the design
 
