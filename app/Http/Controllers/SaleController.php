@@ -218,7 +218,7 @@ class SaleController extends Controller
                 number_format($totalProfit, 2),
                 number_format($itemTax, 2),
                 number_format($totalProfit + $itemTax, 2),
-                ucfirst($item->sale->payment_method),
+                $item->sale->payment_label,
             ];
         }
 

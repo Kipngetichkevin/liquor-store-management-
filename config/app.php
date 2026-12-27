@@ -65,7 +65,10 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => env('APP_TIMEZONE', 'UTC'),
+
+    // Installed as a Windows program, see desktop/launcher.c
+    'desktop' => (bool) env('LIQUOR_DATA_DIR', false),
 
     /*
     |--------------------------------------------------------------------------

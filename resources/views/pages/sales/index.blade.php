@@ -37,7 +37,7 @@
                         <option value="">All Methods</option>
                         <option value="cash" {{ request('payment_method') == 'cash' ? 'selected' : '' }}>Cash</option>
                         <option value="card" {{ request('payment_method') == 'card' ? 'selected' : '' }}>Card</option>
-                        <option value="mobile_money" {{ request('payment_method') == 'mobile_money' ? 'selected' : '' }}>Mobile Money</option>
+                        <option value="mobile_money" {{ request('payment_method') == 'mobile_money' ? 'selected' : '' }}>M-Pesa</option>
                         <option value="credit" {{ request('payment_method') == 'credit' ? 'selected' : '' }}>Credit</option>
                     </select>
                 </div>
@@ -156,7 +156,7 @@
                                         KSh {{ number_format($sale->total_amount, 2) }}
                                     </td>
                                     <td class="px-6 py-4 capitalize">
-                                        {{ $sale->payment_method }}
+                                        {{ $sale->payment_label }}
                                     </td>
                                     <td class="px-6 py-4">
                                         @php

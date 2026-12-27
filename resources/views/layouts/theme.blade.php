@@ -54,6 +54,7 @@
     .product-card .text-blue-600 { color: var(--tone, #5b21b6); }
     .product-card .add-to-cart-btn { background: var(--tone, #5b21b6); }
     .product-card .add-to-cart-btn:hover { filter: brightness(.88); }
+    .mpesa-panel { background: #e6f6ea; color: #10401f; border: 1px solid #8fce9f; }
     #cart-total { color: var(--wine); font-size: 1.35rem; }
 
     @media (prefers-color-scheme: dark) {

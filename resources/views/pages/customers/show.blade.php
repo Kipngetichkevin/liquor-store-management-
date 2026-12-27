@@ -253,7 +253,7 @@
                                 <td class="px-6 py-4 font-mono text-xs">{{ $sale->invoice_number }}</td>
                                 <td class="px-6 py-4">{{ $sale->created_at->format('d M Y H:i') }}</td>
                                 <td class="px-6 py-4">{{ $sale->items->count() }}</td>
-                                <td class="px-6 py-4 capitalize">{{ $sale->payment_method }}</td>
+                                <td class="px-6 py-4">{{ $sale->payment_label }}</td>
                                 <td class="px-6 py-4 font-medium">KSh {{ number_format($sale->total_amount, 0) }}</td>
                                 <td class="px-6 py-4">{{ floor($sale->total_amount / 100) }}</td>
                                 <td class="px-6 py-4">

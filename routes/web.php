@@ -13,6 +13,8 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SettingController;
+use App\Http\Controllers\SetupController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,6 +29,9 @@ Route::get('/', function () {
 // Authentication Routes (PUBLIC - no middleware)
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+// First run of the Windows app: creates the shop's administrator, then closes itself.
+Route::get('/setup', [SetupController::class, 'show'])->name('setup');
+Route::post('/setup', [SetupController::class, 'store'])->name('setup.store');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Protected Routes (require login)
@@ -150,7 +155,12 @@ Route::middleware(['auth'])->group(function () {
 // Only signed-in staff may start or check a payment. Safaricom itself calls the callback, so it has no sign-in.
 Route::middleware(['auth'])->group(function () {
     Route::post('/mpesa/initiate', [App\Http\Controllers\MpesaController::class, 'initiate'])->name('mpesa.initiate');
-    Route::get('/mpesa/query/{id}', [App\Http\Controllers\MpesaController::class, 'query'])->name('mpesa.query');
+    Route::get('/mpesa/query/{payment}', [App\Http\Controllers\MpesaController::class, 'query'])->name('mpesa.query');
+
+    // Shop name, till number and M-Pesa keys (admin only)
+    Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
+    Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+    Route::post('/settings/mpesa-check', [SettingController::class, 'check'])->name('settings.mpesa-check');
 });
 Route::post('/mpesa/callback', [App\Http\Controllers\MpesaController::class, 'callback'])->name('mpesa.callback');
 

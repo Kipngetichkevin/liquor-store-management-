@@ -64,7 +64,7 @@
     <div class="receipt-container">
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
             <div class="text-center mb-6">
-                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Liquor Store</h2>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">{{ App\Models\Setting::read('shop_name', 'Liquor Store') }}</h2>
                 <p class="text-gray-600 dark:text-gray-400">Point of Sale Receipt</p>
             </div>
 
@@ -125,20 +125,18 @@
                 <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
                     <div class="flex justify-between mb-2">
                         <span class="text-gray-600 dark:text-gray-400">Payment Method:</span>
-                        <span class="font-medium text-gray-800 dark:text-white capitalize">{{ $sale->payment_method }}</span>
+                        <span class="font-medium text-gray-800 dark:text-white">{{ $sale->payment_label }}</span>
                     </div>
 
                     {{-- Show mobile payment details if applicable --}}
-                    @if($sale->payment_method == 'mobile_money')
+                    @foreach(['M-Pesa Code:' => $sale->mpesa_receipt, 'Paid from:' => $sale->mobile_number] as $label => $value)
+                        @if($value)
                         <div class="flex justify-between mb-2">
-                            <span class="text-gray-600 dark:text-gray-400">Mobile Number:</span>
-                            <span class="font-medium text-gray-800 dark:text-white">{{ $sale->mobile_number }}</span>
+                            <span class="text-gray-600 dark:text-gray-400">{{ $label }}</span>
+                            <span class="font-medium text-gray-800 dark:text-white">{{ $value }}</span>
                         </div>
-                        <div class="flex justify-between mb-2">
-                            <span class="text-gray-600 dark:text-gray-400">Transaction ID:</span>
-                            <span class="font-medium text-gray-800 dark:text-white">{{ $sale->payment_reference }}</span>
-                        </div>
-                    @endif
+                        @endif
+                    @endforeach
 
                     <div class="flex justify-between mb-2">
                         <span class="text-gray-600 dark:text-gray-400">Amount Paid:</span>

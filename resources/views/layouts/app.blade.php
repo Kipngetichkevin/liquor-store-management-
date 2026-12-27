@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Liquor Management System')</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('assets/css/fontawesome.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/app.css') }}">
     <style>.main-content { transition: margin-left 0.3s ease-in-out; }</style>
     @include('layouts.theme')
     @stack('styles')
@@ -14,7 +14,7 @@
 <body class="font-sans antialiased">
     <div class="flex h-screen">
         @include('layouts.sidebar')
-        <div id="mainContent" class="flex-1 flex flex-col overflow-hidden transition-all duration-300">
+        <div id="mainContent" class="md:ml-64 flex-1 min-w-0 flex flex-col overflow-hidden transition-all duration-300">
             @include('layouts.header')
             <main class="flex-1 overflow-y-auto pt-16">
                 <div class="container mx-auto px-4 py-6">

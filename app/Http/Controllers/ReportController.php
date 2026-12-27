@@ -58,8 +58,7 @@ class ReportController extends Controller
                      ->whereBetween('created_at', [$start, $end . ' 23:59:59'])
                      ->where('status', 'completed')
                      ->select(
-                         DB::raw($group === 'day' ? 'DATE(created_at) as period' :
-                                ($group === 'week' ? 'YEARWEEK(created_at) as period' : 'DATE_FORMAT(created_at, "%Y-%m") as period')),
+                         DB::raw($this->period($group) . ' as period'),
                          DB::raw('COUNT(*) as total_sales'),
                          DB::raw('SUM(total_amount) as revenue'),
                          DB::raw('SUM(tax_amount) as tax'),
@@ -85,5 +84,20 @@ class ReportController extends Controller
         ];
 
         return view('pages.reports.profit', compact('data', 'totals', 'group', 'start', 'end', 'breadcrumbs'));
+    }
+
+    /** The day, week or month of a sale, for MySQL and for the SQLite database of the Windows app. */
+    private function period(string $group): string
+    {
+        $sqlite = DB::connection()->getDriverName() === 'sqlite';
+
+        return match ($group) {
+            // Weeks run Monday to Sunday and are numbered by their Thursday, as on a calendar.
+            'week'  => $sqlite
+                ? "strftime('%Y', created_at, '-3 days', 'weekday 4') || printf('%02d', (strftime('%j', created_at, '-3 days', 'weekday 4') - 1) / 7 + 1)"
+                : 'YEARWEEK(created_at, 3)',
+            'month' => $sqlite ? "strftime('%Y-%m', created_at)" : "DATE_FORMAT(created_at, '%Y-%m')",
+            default => 'DATE(created_at)',
+        };
     }
 }

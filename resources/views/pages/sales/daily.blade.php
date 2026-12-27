@@ -58,7 +58,7 @@
                     <span class="font-medium text-gray-800 dark:text-white">KSh {{ number_format($summary['card'], 2) }}</span>
                 </div>
                 <div class="flex justify-between items-center">
-                    <span class="text-gray-600 dark:text-gray-400">Mobile Money</span>
+                    <span class="text-gray-600 dark:text-gray-400">M-Pesa</span>
                     <span class="font-medium text-gray-800 dark:text-white">KSh {{ number_format($summary['mobile_money'], 2) }}</span>
                 </div>
                 <div class="flex justify-between items-center">
@@ -123,7 +123,7 @@
                                 <td class="px-6 py-4">{{ $sale->created_at->format('H:i') }}</td>
                                 <td class="px-6 py-4 font-mono text-xs">{{ $sale->invoice_number }}</td>
                                 <td class="px-6 py-4">{{ $sale->items->count() }}</td>
-                                <td class="px-6 py-4 capitalize">{{ $sale->payment_method }}</td>
+                                <td class="px-6 py-4">{{ $sale->payment_label }}</td>
                                 <td class="px-6 py-4 font-medium">KSh {{ number_format($sale->total_amount, 2) }}</td>
                                 <td class="px-6 py-4">
                                     <a href="{{ route('sales.show', $sale) }}" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300">

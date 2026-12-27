@@ -23,6 +23,7 @@ class Sale extends Model
         'mobile_number',
         'payment_reference',
         'payment_status',
+        'mpesa_receipt',
         'status',
         'notes',
     ];
@@ -60,6 +61,12 @@ class Sale extends Model
     public function customer()
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    /** The payment method as shown on screen and on receipts. */
+    public function getPaymentLabelAttribute(): string
+    {
+        return $this->payment_method === 'mobile_money' ? 'M-Pesa' : ucfirst((string) $this->payment_method);
     }
 
     /**

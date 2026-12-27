@@ -6,6 +6,8 @@ use App\Models\Product;
 use App\Models\Sale;
 use App\Models\SaleItem;
 use App\Models\Customer;
+use App\Models\MpesaPayment;
+use App\Services\MpesaService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -31,7 +33,20 @@ class PosController extends Controller
             ['title' => 'Point of Sale', 'url' => route('pos.index')],
         ];
 
-        return view('pages.pos.index', compact('products', 'cart', 'breadcrumbs', 'selectedCustomer'));
+        $totals = self::totals();
+        $mpesa = [
+            'till'  => MpesaService::till(),
+            'ready' => MpesaService::ready(),
+            'test'  => MpesaService::isTest(),
+            'due'   => MpesaService::amountDue($totals['total']),
+        ];
+        // Money already asked for or received but not on a sale yet, for example after the page was closed.
+        $openPayment = MpesaPayment::where('user_id', auth()->id())->whereNull('sale_id')
+            ->whereIn('status', ['pending', 'paid'])
+            ->where('created_at', '>', now()->subHours(12))
+            ->orderByRaw("status = 'paid' desc")->latest('id')->first();
+
+        return view('pages.pos.index', compact('products', 'cart', 'breadcrumbs', 'selectedCustomer', 'totals', 'mpesa', 'openPayment'));
     }
 
     /**
@@ -270,11 +285,10 @@ class PosController extends Controller
 
         $request->validate([
             'payment_method'    => 'required|in:cash,card,mobile_money,credit',
-            'amount_paid'       => 'required|numeric|min:0',
+            'amount_paid'       => 'nullable|required_unless:payment_method,mobile_money|numeric|min:0',
             'notes'             => 'nullable|string',
-            // Mobile money fields
-            'mobile_number'     => 'nullable|required_if:payment_method,mobile_money|string|max:20',
-            'payment_reference' => 'nullable|string|max:50',
+            'mpesa_code'        => 'nullable|string|max:20',
+            'mpesa_payment_id'  => 'nullable|integer',
         ]);
 
         $cart = session()->get('pos_cart', []);
@@ -284,24 +298,41 @@ class PosController extends Controller
             return back()->with('error', 'Cart is empty.');
         }
 
-        $totalInclusive = $this->calculateCartTotal($cart);
-        $discountAmount = 0;
+        $taxRate = config('pos.tax_rate', 16);
+        ['discount' => $discountAmount, 'total' => $totalInclusive, 'subtotal' => $subtotal, 'tax' => $tax] = self::totals();
 
-        if ($selectedCustomer && method_exists($selectedCustomer, 'getDiscountPercentage')) {
-            $discountPercentage = $selectedCustomer->getDiscountPercentage();
-            $discountAmount = round($totalInclusive * $discountPercentage / 100, 2);
-            $totalInclusive = $totalInclusive - $discountAmount;
+        $byMpesa = $request->payment_method === 'mobile_money';
+        $amountPaid = $byMpesa ? MpesaService::amountDue($totalInclusive) : $request->amount_paid;
+        $prompt = null;
+        $mpesaCode = null;
+
+        if ($byMpesa && $request->filled('mpesa_payment_id')) {
+            $prompt = MpesaPayment::where('user_id', auth()->id())->findOrFail($request->mpesa_payment_id);
+            $problem = match (true) {
+                $prompt->status !== 'paid' => 'This M-Pesa payment has not come in yet.',
+                $prompt->sale_id !== null => 'This M-Pesa payment was already used for another sale.',
+                $prompt->amount !== $amountPaid => "The customer paid KSh {$prompt->amount}, but the total is now KSh {$amountPaid}. Put the same items back in the cart.",
+                default => null,
+            };
+            if ($problem) {
+                return back()->with('error', $problem)->withInput();
+            }
+            $mpesaCode = $prompt->receipt;
+        } elseif ($byMpesa) {
+            $mpesaCode = strtoupper(preg_replace('/\s+/', '', (string) $request->mpesa_code));
+            if (! preg_match('/^(?=.*[A-Z])(?=.*\d)[A-Z0-9]{10}$/', $mpesaCode)) {
+                return back()->with('error', 'Type the M-Pesa code from the message: 10 letters and numbers, like SLR4K7T2QX.')->withInput();
+            }
+            if (Sale::where('mpesa_receipt', $mpesaCode)->exists() || MpesaPayment::where('receipt', $mpesaCode)->exists()) {
+                return back()->with('error', "M-Pesa code {$mpesaCode} was already used for another sale.")->withInput();
+            }
         }
 
-        $taxRate = config('pos.tax_rate', 16);
-        $subtotal = round($totalInclusive / (1 + ($taxRate / 100)), 2);
-        $tax = $totalInclusive - $subtotal;
-
-        if ($request->amount_paid < $totalInclusive) {
+        if ($amountPaid < $totalInclusive) {
             return back()->with('error', 'Amount paid is less than total.')->withInput();
         }
 
-        $change = $request->amount_paid - $totalInclusive;
+        $change = round($amountPaid - $totalInclusive, 2);
 
         DB::beginTransaction();
         try {
@@ -313,14 +344,19 @@ class PosController extends Controller
                 'tax_amount'      => $tax,
                 'discount_amount' => $discountAmount,
                 'total_amount'    => $totalInclusive,
-                'amount_paid'     => $request->amount_paid,
+                'amount_paid'     => $amountPaid,
                 'change'          => $change,
                 'payment_method'  => $request->payment_method,
-                // Mobile money fields
-                'mobile_number'   => $request->mobile_number,
-                'payment_reference' => $request->payment_reference,
+                'mobile_number'   => $prompt?->phone,
+                'payment_reference' => $prompt?->checkout_request_id,
+                'mpesa_receipt'   => $mpesaCode,
                 'notes'           => $request->notes,
             ]);
+
+            // One payment, one sale, even if the button is pressed twice.
+            if ($prompt && ! MpesaPayment::whereKey($prompt->id)->whereNull('sale_id')->update(['sale_id' => $sale->id])) {
+                throw new \RuntimeException('M-Pesa payment was already used for another sale');
+            }
 
             foreach ($cart as $item) {
                 $itemSubtotal = round($item['unit_price'] / (1 + ($taxRate / 100)), 2);
@@ -412,10 +448,17 @@ class PosController extends Controller
 
     private function calculateCartTotal(array $cart): float
     {
-        $total = 0;
-        foreach ($cart as $item) {
-            $total += $item['subtotal'];
-        }
-        return round($total, 2);
+        return round(array_sum(array_column($cart, 'subtotal')), 2);
+    }
+
+    /** What the cart costs now, after the chosen customer's discount. Prices include tax. */
+    public static function totals(): array
+    {
+        $items = round(array_sum(array_column(session('pos_cart', []), 'subtotal')), 2);
+        $discount = round($items * (session('pos_customer')?->getDiscountPercentage() ?? 0) / 100, 2);
+        $total = round($items - $discount, 2);
+        $subtotal = round($total / (1 + config('pos.tax_rate', 16) / 100), 2);
+
+        return ['items' => $items, 'discount' => $discount, 'total' => $total, 'subtotal' => $subtotal, 'tax' => round($total - $subtotal, 2)];
     }
 }

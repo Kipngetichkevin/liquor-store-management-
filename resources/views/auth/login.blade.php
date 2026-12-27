@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login - Liquor Management System</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ asset('assets/app.css') }}">
 </head>
 <body style="background: linear-gradient(120deg, #7a1f4d, #b0306a 45%, #f08a3c)">
     <div class="min-h-screen flex items-center justify-center p-4">

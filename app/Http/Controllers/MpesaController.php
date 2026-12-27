@@ -2,139 +2,88 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\MpesaPayment;
+use App\Services\MpesaException;
 use App\Services\MpesaService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class MpesaController extends Controller
 {
-    protected $mpesaService;
+    public function __construct(private MpesaService $mpesa) {}
 
-    public function __construct(MpesaService $mpesaService)
+    /** Sends a payment prompt for what is in the cart now. The amount is never taken from the browser. */
+    public function initiate(Request $request): JsonResponse
     {
-        $this->mpesaService = $mpesaService;
-    }
+        $this->allowTillStaff();
 
-    /**
-     * Initiate STK Push
-     */
-    public function initiate(Request $request)
-    {
-        $request->validate([
-            'phone' => 'required|string',
-            'amount' => 'required|numeric|min:1',
-            'account_reference' => 'required|string|max:12',
-            'transaction_desc' => 'required|string|max:13',
-            'sale_id' => 'required|integer'
-        ]);
+        $phone = MpesaService::phone($request->input('phone'));
+        $total = PosController::totals()['total'];
+
+        $problem = match (true) {
+            ! MpesaService::ready() => 'Automatic prompts are not set up. Ask the customer to pay the till and type the M-Pesa code.',
+            ! $phone => 'Enter a Safaricom number like 0712 345 678.',
+            $total <= 0 => 'The cart is empty.',
+            default => null,
+        };
+        if ($problem) {
+            return response()->json(['message' => $problem], 422);
+        }
 
         try {
-            $callbackUrl = route('mpesa.callback'); // Ensure this route name exists
+            $payment = $this->mpesa->prompt($phone, MpesaService::amountDue($total), auth()->id());
+        } catch (MpesaException $e) {
+            return response()->json(['message' => $e->getMessage()], 502);
+        }
 
-            $response = $this->mpesaService->stkPush(
-                $request->phone,
-                $request->amount,
-                $request->account_reference,
-                $request->transaction_desc,
-                $callbackUrl
-            );
+        return $this->state($payment);
+    }
 
-            // Store CheckoutRequestID in the sale record
-            $sale = \App\Models\Sale::find($request->sale_id);
-            if ($sale) {
-                $sale->payment_reference = $response['CheckoutRequestID'];
-                $sale->payment_status = 'pending';
-                $sale->save();
-            }
+    /** The till asks this every few seconds while it waits. */
+    public function query(MpesaPayment $payment): JsonResponse
+    {
+        $this->allowTillStaff();
+        abort_unless($payment->user_id === auth()->id(), 404);
 
-            return response()->json([
-                'success' => true,
-                'CheckoutRequestID' => $response['CheckoutRequestID'],
-                'message' => 'STK push initiated. Please check your phone.'
-            ]);
-
-        } catch (\Exception $e) {
-            Log::error('M-Pesa initiation failed', ['error' => $e->getMessage()]);
-            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
+        try {
+            return $this->state($this->mpesa->check($payment));
+        } catch (MpesaException $e) {
+            return $this->state($payment, $e->getMessage());
         }
     }
 
     /**
-     * Handle M-Pesa callback
+     * Safaricom's own message, for shops on a public address. Anyone could send one, so it is only
+     * a hint: whether the money came in is always asked from Safaricom.
      */
-    public function callback(Request $request)
+    public function callback(Request $request): JsonResponse
     {
-        // Log the callback for debugging
-        Log::info('M-Pesa callback received', $request->all());
+        $payment = MpesaPayment::where('checkout_request_id', (string) $request->input('Body.stkCallback.CheckoutRequestID'))->first();
 
-        // Process the callback data
-        $callbackData = $request->all();
+        if ($payment && ! $payment->receipt) {
+            try {
+                $this->mpesa->check($payment);
+            } catch (MpesaException $e) {
+                Log::warning('M-Pesa payment could not be confirmed', ['payment' => $payment->id]);
+            }
 
-        if (isset($callbackData['Body']['stkCallback'])) {
-            $stkCallback = $callbackData['Body']['stkCallback'];
-            $checkoutRequestID = $stkCallback['CheckoutRequestID'] ?? null;
-            $resultCode = $stkCallback['ResultCode'];
-            $resultDesc = $stkCallback['ResultDesc'];
-
-            // Find the sale by payment_reference
-            $sale = \App\Models\Sale::where('payment_reference', $checkoutRequestID)->first();
-
-            if ($sale) {
-                if ($resultCode == 0) {
-                    // Success – extract M-Pesa receipt number
-                    $metadata = $stkCallback['CallbackMetadata']['Item'] ?? [];
-                    $mpesaReceipt = null;
-                    foreach ($metadata as $item) {
-                        if ($item['Name'] == 'MpesaReceiptNumber') {
-                            $mpesaReceipt = $item['Value'];
-                            break;
-                        }
-                    }
-                    $sale->payment_status = 'completed';
-                    $sale->mpesa_receipt = $mpesaReceipt;
-                } else {
-                    $sale->payment_status = 'failed';
-                }
-                $sale->save();
+            $receipt = collect($request->input('Body.stkCallback.CallbackMetadata.Item', []))->firstWhere('Name', 'MpesaReceiptNumber')['Value'] ?? '';
+            if ($payment->status === 'paid' && is_string($receipt) && preg_match('/^[A-Z0-9]{10}$/', $receipt)) {
+                $payment->update(['receipt' => $receipt]);
             }
         }
 
-        // Respond to Safaricom
         return response()->json(['ResultCode' => 0, 'ResultDesc' => 'Success']);
     }
 
-    /**
-     * Query transaction status (used by polling)
-     */
-    public function query($id)
+    private function state(MpesaPayment $payment, ?string $notice = null): JsonResponse
     {
-        $sale = \App\Models\Sale::find($id);
-        if (!$sale || !$sale->payment_reference) {
-            return response()->json(['success' => false, 'message' => 'Sale not found or no reference'], 404);
-        }
+        return response()->json($payment->only('id', 'status', 'amount', 'phone') + ['message' => $notice ?? $payment->message]);
+    }
 
-        try {
-            $response = $this->mpesaService->queryStatus($sale->payment_reference);
-
-            // Update status based on response
-            if (isset($response['ResultCode'])) {
-                if ($response['ResultCode'] == '0') {
-                    $sale->payment_status = 'completed';
-                } elseif (in_array($response['ResultCode'], ['1032', '1037', '1046', '2001'])) {
-                    // User cancelled or request expired
-                    $sale->payment_status = 'failed';
-                }
-                $sale->save();
-            }
-
-            return response()->json([
-                'success' => true,
-                'status' => $sale->payment_status,
-                'data' => $response
-            ]);
-
-        } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
-        }
+    private function allowTillStaff(): void
+    {
+        abort_unless(in_array(auth()->user()->role, ['admin', 'manager', 'cashier']), 403);
     }
 }

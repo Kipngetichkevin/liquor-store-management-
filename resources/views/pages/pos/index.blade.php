@@ -114,19 +114,25 @@
                 <div class="flex justify-between items-center mb-2">
                     <span class="text-gray-600 dark:text-gray-400">Subtotal (excl. tax)</span>
                     <span id="cart-subtotal" class="font-semibold text-gray-800 dark:text-white">
-                        KSh {{ number_format(array_sum(array_column($cart, 'subtotal')) / (1 + (config('pos.tax_rate', 16)/100)), 2) }}
+                        KSh {{ number_format($totals['subtotal'], 2) }}
                     </span>
                 </div>
                 <div class="flex justify-between items-center mb-2">
                     <span class="text-gray-600 dark:text-gray-400">Tax ({{ config('pos.tax_rate', 16) }}%)</span>
                     <span id="cart-tax" class="font-semibold text-gray-800 dark:text-white">
-                        KSh {{ number_format(array_sum(array_column($cart, 'subtotal')) - (array_sum(array_column($cart, 'subtotal')) / (1 + (config('pos.tax_rate', 16)/100))), 2) }}
+                        KSh {{ number_format($totals['tax'], 2) }}
                     </span>
                 </div>
+                @if($totals['discount'] > 0)
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-gray-600 dark:text-gray-400">Customer discount</span>
+                    <span class="font-semibold text-gray-800 dark:text-white">− KSh {{ number_format($totals['discount'], 2) }}</span>
+                </div>
+                @endif
                 <div class="flex justify-between items-center text-lg font-bold">
                     <span class="text-gray-800 dark:text-white">Total</span>
                     <span id="cart-total" class="text-blue-600 dark:text-blue-400">
-                        KSh {{ number_format(array_sum(array_column($cart, 'subtotal')), 2) }}
+                        KSh {{ number_format($totals['total'], 2) }}
                     </span>
                 </div>
             </div>
@@ -135,22 +141,48 @@
                 @csrf
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Payment Method</label>
-                    <select name="payment_method" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
-                        <option value="cash">Cash</option>
-                        <option value="card">Card</option>
-                        <option value="mobile_money">Mobile Money</option>
-                        <option value="credit">Credit</option>
+                    <select name="payment_method" id="payment_method" class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                        @foreach(['cash' => 'Cash', 'mobile_money' => 'M-Pesa', 'card' => 'Card', 'credit' => 'Credit'] as $value => $label)
+                            <option value="{{ $value }}" @selected(old('payment_method', $openPayment ? 'mobile_money' : 'cash') === $value)>{{ $label }}</option>
+                        @endforeach
                     </select>
                 </div>
-                <div class="mb-4">
+                <div id="mpesa-panel" class="mpesa-panel mb-4 rounded-lg p-4 hidden">
+                    @if($mpesa['test'])
+                        <p class="mb-3 rounded bg-yellow-100 text-yellow-900 text-sm font-semibold p-2">Test mode: no real money is received.</p>
+                    @endif
+                    @if($mpesa['till'])
+                        <p class="text-sm">Customer pays <strong>KSh {{ number_format($mpesa['due']) }}</strong> to Till (Buy Goods)</p>
+                        <p class="text-3xl font-bold tracking-wide mb-3">{{ $mpesa['till'] }}</p>
+                    @else
+                        <p class="text-sm mb-3">The till number is not set. An admin can add it under Settings, M-Pesa.</p>
+                    @endif
+
+                    @if($mpesa['ready'])
+                        <label for="mpesa_phone" class="block text-sm font-medium mb-1">Customer's phone number</label>
+                        <div class="space-y-2 mb-2">
+                            <input type="tel" id="mpesa_phone" inputmode="tel" autocomplete="off" placeholder="0712 345 678"
+                                   class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white text-gray-900">
+                            <button type="button" id="mpesa-send" class="bg-green-700 hover:bg-green-800 text-white font-medium w-full py-2 px-4 rounded-lg transition">Send request</button>
+                        </div>
+                    @endif
+                    <p id="mpesa-status" role="status" class="text-sm font-medium mb-2 empty:hidden"></p>
+
+                    <label for="mpesa_code" class="block text-sm font-medium mb-1">{{ $mpesa['ready'] ? 'Or type the code from the M-Pesa message' : 'Code from the M-Pesa message' }}</label>
+                    <input type="text" name="mpesa_code" id="mpesa_code" value="{{ old('mpesa_code') }}" maxlength="13" autocomplete="off" placeholder="SLR4K7T2QX"
+                           class="w-full px-3 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 uppercase">
+                    <p class="text-xs mt-1">Check that the message reached the shop's phone too. A typed code is not checked with Safaricom.</p>
+                    <input type="hidden" name="mpesa_payment_id" id="mpesa_payment_id">
+                </div>
+                <div class="mb-4" id="amount-box">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Amount Paid</label>
-                    <input type="number" step="0.01" min="0" name="amount_paid" id="amount_paid" 
-                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                    <input type="number" step="0.01" min="0" name="amount_paid" id="amount_paid" value="{{ old('amount_paid') }}"
+                           class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
                            required>
                 </div>
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Notes</label>
-                    <textarea name="notes" rows="2" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+                    <textarea name="notes" rows="1" class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
                 </div>
 
                 <div class="flex space-x-2">
@@ -522,36 +554,112 @@
         }
     });
 
-    function updateTaxAndTotal() {
-        let subtotalElement = document.getElementById('cart-subtotal');
-        let taxElement = document.getElementById('cart-tax');
-        let totalElement = document.getElementById('cart-total');
-        
-        if (subtotalElement && taxElement && totalElement) {
-            let totalText = totalElement.innerText;
-            let totalInclusive = parseFloat(totalText.replace(/[^0-9.]/g, '')) || 0;
-            
-            let subtotal = totalInclusive / (1 + (taxRate / 100));
-            let tax = totalInclusive - subtotal;
-            
-            subtotalElement.innerText = 'KSh ' + subtotal.toFixed(2);
-            taxElement.innerText = 'KSh ' + tax.toFixed(2);
+    // Paying by M-Pesa
+    const checkoutForm = document.getElementById('checkout-form');
+    const paymentMethod = document.getElementById('payment_method');
+    const amountPaidInput = document.getElementById('amount_paid');
+    const mpesaCode = document.getElementById('mpesa_code');
+    const mpesaPaymentId = document.getElementById('mpesa_payment_id');
+    const mpesaStatus = document.getElementById('mpesa-status');
+    const mpesaSend = document.getElementById('mpesa-send');
+    const mpesaDue = {{ $mpesa['due'] }};
+    const openPayment = {{ Js::from($openPayment?->only('id', 'status', 'amount', 'phone')) }};
+
+    function showPaymentFields() {
+        const mpesa = paymentMethod.value === 'mobile_money';
+        document.getElementById('mpesa-panel').classList.toggle('hidden', !mpesa);
+        document.getElementById('amount-box').classList.toggle('hidden', mpesa);
+        amountPaidInput.required = !mpesa;
+    }
+    paymentMethod.addEventListener('change', function() {
+        showPaymentFields();
+        document.getElementById('checkout-btn').scrollIntoView({ block: 'end', behavior: 'smooth' });
+    });
+    showPaymentFields();
+
+    function mpesaReceived(payment) {
+        if (payment.amount !== mpesaDue) {
+            mpesaStatus.textContent = 'KSh ' + payment.amount.toLocaleString() + ' was received from ' + payment.phone + ' but is not on a sale yet. Put the same items in the cart to finish that sale.';
+            return;
         }
+        mpesaStatus.textContent = 'Paid. Finishing the sale…';
+        mpesaPaymentId.value = payment.id;
+        checkoutForm.requestSubmit();
     }
 
-    document.getElementById('checkout-form').addEventListener('submit', function(e) {
-        let amountPaid = parseFloat(document.getElementById('amount_paid').value) || 0;
-        let totalText = document.getElementById('cart-total').innerText;
-        let total = parseFloat(totalText.replace(/[^0-9.]/g, ''));
-        
-        if (amountPaid < total) {
+    async function mpesaWait(id) {
+        if (mpesaSend) mpesaSend.disabled = true;
+        const started = Date.now();
+        while (Date.now() - started < 120000) {
+            await new Promise(done => setTimeout(done, 5000));
+            let payment;
+            try {
+                const reply = await fetch('{{ url('/mpesa/query') }}/' + id, { headers: { Accept: 'application/json' } });
+                if (!reply.ok) throw new Error();
+                payment = await reply.json();
+            } catch (e) {
+                mpesaStatus.textContent = 'No connection. Still trying…';
+                continue;
+            }
+            if (payment.status === 'paid') return mpesaReceived(payment);
+            if (payment.status === 'failed') {
+                mpesaStatus.textContent = payment.message;
+                if (mpesaSend) mpesaSend.disabled = false;
+                return;
+            }
+            mpesaStatus.textContent = payment.message || 'Waiting for the customer to enter their M-Pesa PIN…';
+        }
+        mpesaStatus.textContent = 'No answer yet. If the customer has paid, type the code from their message. Do not send another request until you have checked their phone.';
+        if (mpesaSend) mpesaSend.disabled = false;
+    }
+
+    mpesaSend?.addEventListener('click', async function() {
+        mpesaSend.disabled = true;
+        mpesaStatus.textContent = 'Sending…';
+        try {
+            const reply = await fetch('{{ route('mpesa.initiate') }}', {
+                method: 'POST',
+                headers: { 'X-CSRF-TOKEN': csrfToken, 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ phone: document.getElementById('mpesa_phone').value })
+            });
+            const payment = await reply.json();
+            if (!reply.ok) throw new Error(payment.message);
+            mpesaStatus.textContent = 'Sent. Ask the customer to enter their M-Pesa PIN.';
+            mpesaWait(payment.id);
+        } catch (e) {
+            mpesaStatus.textContent = e.message || 'The request could not be sent.';
+            mpesaSend.disabled = false;
+        }
+    });
+
+    if (openPayment && openPayment.status === 'paid') {
+        // Wait for a press here, so nothing is sold just by opening the page.
+        mpesaStatus.textContent = 'KSh ' + openPayment.amount.toLocaleString() + ' was received from ' + openPayment.phone + (openPayment.amount === mpesaDue
+            ? '. Press Complete Sale to finish.' : ' but is not on a sale yet. Put the same items in the cart to finish that sale.');
+        if (openPayment.amount === mpesaDue) mpesaPaymentId.value = openPayment.id;
+    } else if (openPayment) {
+        mpesaStatus.textContent = 'Checking the last request…';
+        mpesaWait(openPayment.id);
+    }
+
+    checkoutForm.addEventListener('submit', function(e) {
+        if (paymentMethod.value === 'mobile_money') {
+            if (mpesaCode.value.trim()) mpesaPaymentId.value = '';
+            if (!mpesaCode.value.trim() && !mpesaPaymentId.value) {
+                e.preventDefault();
+                mpesaStatus.textContent = 'Type the M-Pesa code before you complete the sale.';
+                mpesaCode.focus();
+            }
+            return;
+        }
+        const total = parseFloat(document.getElementById('cart-total').innerText.replace(/[^0-9.]/g, ''));
+        if ((parseFloat(amountPaidInput.value) || 0) < total) {
             e.preventDefault();
             alert('Amount paid is less than total (' + taxRate + '% tax included).');
         }
     });
 
     document.addEventListener('DOMContentLoaded', function() {
-        updateTaxAndTotal();
         attachQuantityInputHandlers();
         
         document.addEventListener('keydown', function(e) {

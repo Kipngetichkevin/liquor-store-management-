@@ -176,6 +176,16 @@
             </li>
             @endif
 
+            <!-- Settings – admin -->
+            @if(auth()->user()->isAdmin())
+            <li>
+                <a href="{{ route('settings.edit') }}" class="flex items-center p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group {{ request()->routeIs('settings.*') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
+                    <i class="fas fa-cog w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
+                    <span class="ml-3 sidebar-text">Settings</span>
+                </a>
+            </li>
+            @endif
+
             <!-- Divider -->
             <li class="pt-4 mt-4 border-t border-gray-200 dark:border-gray-700"></li>
 
@@ -218,7 +228,7 @@
 </style>
 
 <!-- Alpine.js for dropdowns -->
-<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+<script src="{{ asset('assets/alpine.min.js') }}" defer></script>
 
 <script>
     // Dark mode toggle (must be globally accessible)

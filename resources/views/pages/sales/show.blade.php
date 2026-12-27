@@ -82,7 +82,7 @@
                     <div class="border-t border-gray-200 dark:border-gray-600 my-2"></div>
                     <div class="flex justify-between">
                         <span class="text-gray-600 dark:text-gray-400">Payment Method:</span>
-                        <span class="font-medium capitalize text-gray-800 dark:text-white">{{ $sale->payment_method }}</span>
+                        <span class="font-medium text-gray-800 dark:text-white">{{ $sale->payment_label }}{{ $sale->mpesa_receipt ? " ($sale->mpesa_receipt)" : '' }}</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-600 dark:text-gray-400">Amount Paid:</span>

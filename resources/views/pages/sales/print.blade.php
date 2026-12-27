@@ -96,7 +96,7 @@
 <body>
     <div class="receipt">
         <div class="header">
-            <h2>LIQUOR STORE</h2>
+            <h2>{{ strtoupper(App\Models\Setting::read('shop_name', 'Liquor Store')) }}</h2>
             <p>Point of Sale Receipt</p>
         </div>
 
@@ -161,8 +161,14 @@
         <div style="margin-top: 10px; padding-top: 5px; border-top: 1px solid #000;">
             <div>
                 <span>Payment Method:</span>
-                <span>{{ ucfirst($sale->payment_method) }}</span>
+                <span>{{ $sale->payment_label }}</span>
             </div>
+            @if($sale->mpesa_receipt)
+            <div>
+                <span>M-Pesa Code:</span>
+                <span>{{ $sale->mpesa_receipt }}</span>
+            </div>
+            @endif
             <div>
                 <span>Amount Paid:</span>
                 <span>KSh {{ number_format($sale->amount_paid, 2) }}</span>

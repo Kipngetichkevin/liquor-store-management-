@@ -43,6 +43,8 @@ return [
             'root' => storage_path('app/public'),
             'url' => env('APP_URL').'/storage',
             'visibility' => 'public',
+            // The Windows app has no public/storage link, so the app itself sends product pictures.
+            'serve' => (bool) env('LIQUOR_DATA_DIR', false),
             'throw' => false,
             'report' => false,
         ],

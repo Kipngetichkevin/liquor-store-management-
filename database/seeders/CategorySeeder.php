@@ -26,6 +26,6 @@ class CategorySeeder extends Seeder
             Category::create($category);
         }
 
-        $this->command->info('✅ 10 categories seeded successfully!');
+        $this->command?->info('✅ 10 categories seeded successfully!');
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -9,6 +10,10 @@ class AuthController extends Controller
 {
     public function showLoginForm()
     {
+        if (config('app.desktop') && User::doesntExist()) {
+            return redirect()->route('setup');
+        }
+
         return view('auth.login');
     }
 
@@ -19,7 +24,7 @@ class AuthController extends Controller
             'password' => 'required'
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (Auth::attempt($credentials + ['is_active' => true], $request->boolean('remember'))) {
             $request->session()->regenerate();
             return redirect()->intended('/dashboard');
         }
