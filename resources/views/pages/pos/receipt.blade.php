@@ -64,7 +64,7 @@
     <div class="receipt-container">
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
             <div class="text-center mb-6">
-                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">{{ App\Models\Setting::read('shop_name', 'Liquor Store') }}</h2>
+                <h2 class="text-2xl font-bold text-gray-800 dark:text-white">{{ App\Models\Setting::shop() }}</h2>
                 <p class="text-gray-600 dark:text-gray-400">Point of Sale Receipt</p>
             </div>
 
@@ -119,7 +119,7 @@
                 </div>
                 <div class="flex justify-between text-lg font-bold mb-4">
                     <span class="text-gray-800 dark:text-white">Total:</span>
-                    <span class="text-blue-600 dark:text-blue-400">{{ number_format($sale->total_amount, 2) }}</span>
+                    <span class="text-brand-600 dark:text-brand-400">{{ number_format($sale->total_amount, 2) }}</span>
                 </div>
 
                 <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
@@ -156,7 +156,7 @@
             </div>
 
             <div class="flex justify-end space-x-3 mt-8 pt-6 border-t border-gray-200 dark:border-gray-700 no-print">
-                <a href="{{ route('pos.index') }}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                <a href="{{ route('pos.index') }}" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                     <i class="fas fa-plus mr-2"></i> New Sale
                 </a>
                 <button onclick="window.print()" class="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition shadow">

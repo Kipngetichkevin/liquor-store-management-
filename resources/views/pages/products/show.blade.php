@@ -67,7 +67,7 @@
                     <div class="border-t border-gray-200 dark:border-gray-700 pt-4 mt-2">
                         <div class="flex justify-between items-center mb-2">
                             <span class="text-gray-600 dark:text-gray-400">Selling Price</span>
-                            <span class="text-2xl font-bold text-blue-600 dark:text-blue-400">{{ number_format($product->price, 2) }}</span>
+                            <span class="text-2xl font-bold text-brand-600 dark:text-brand-400">{{ number_format($product->price, 2) }}</span>
                         </div>
                         @if($product->cost_price)
                             <div class="flex justify-between items-center text-sm">
@@ -159,8 +159,8 @@
                         @method('PATCH')
                         <div class="flex space-x-2">
                             <input type="number" name="stock_quantity" value="{{ $product->stock_quantity }}" min="0"
-                                   class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm text-sm focus:border-blue-500 focus:ring-blue-500">
-                            <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded-lg whitespace-nowrap shadow">
+                                   class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm text-sm focus:border-brand-500 focus:ring-brand-500">
+                            <button type="submit" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm rounded-lg whitespace-nowrap shadow">
                                 Update
                             </button>
                         </div>
@@ -183,9 +183,9 @@
                     </div>
                 </a>
 
-                <a href="{{ route('products.index') }}" class="flex items-center p-3 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg border border-blue-200 dark:border-blue-800 transition-colors group">
-                    <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
-                        <i class="fas fa-arrow-left text-blue-600 dark:text-blue-400"></i>
+                <a href="{{ route('products.index') }}" class="flex items-center p-3 bg-brand-50 dark:bg-brand-900/30 hover:bg-brand-100 dark:hover:bg-brand-900/50 rounded-lg border border-brand-200 dark:border-brand-800 transition-colors group">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 dark:bg-brand-900 flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-arrow-left text-brand-600 dark:text-brand-400"></i>
                     </div>
                     <div>
                         <span class="font-medium text-gray-800 dark:text-white">Back to List</span>

@@ -64,7 +64,7 @@
             @endif
         </section>
 
-        <button type="submit" class="px-5 py-2.5 bg-purple-800 hover:bg-purple-900 text-white font-medium rounded-lg transition">Save settings</button>
+        <button type="submit" class="px-5 py-2.5 bg-brand-800 hover:bg-brand-900 text-white font-medium rounded-lg transition">Save settings</button>
     </form>
 
     @if($ready)

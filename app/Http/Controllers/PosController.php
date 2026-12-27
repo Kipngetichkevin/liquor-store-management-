@@ -6,7 +6,9 @@ use App\Models\Product;
 use App\Models\Sale;
 use App\Models\SaleItem;
 use App\Models\Customer;
+use App\Models\CreditTransaction;
 use App\Models\MpesaPayment;
+use App\Services\DailySheetService;
 use App\Services\MpesaService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -46,7 +48,9 @@ class PosController extends Controller
             ->where('created_at', '>', now()->subHours(12))
             ->orderByRaw("status = 'paid' desc")->latest('id')->first();
 
-        return view('pages.pos.index', compact('products', 'cart', 'breadcrumbs', 'selectedCustomer', 'totals', 'mpesa', 'openPayment'));
+        return view('pages.pos.index', compact('products', 'cart', 'breadcrumbs', 'selectedCustomer', 'totals', 'mpesa', 'openPayment') + [
+            'customers' => Customer::orderBy('name')->get(['id', 'name', 'phone']),
+        ]);
     }
 
     /**
@@ -285,10 +289,12 @@ class PosController extends Controller
 
         $request->validate([
             'payment_method'    => 'required|in:cash,card,mobile_money,credit',
-            'amount_paid'       => 'nullable|required_unless:payment_method,mobile_money|numeric|min:0',
+            'amount_paid'       => 'nullable|required_unless:payment_method,mobile_money,credit|numeric|min:0',
             'notes'             => 'nullable|string',
             'mpesa_code'        => 'nullable|string|max:20',
             'mpesa_payment_id'  => 'nullable|integer',
+            'credit_customer_id' => 'nullable|exists:customers,id',
+            'credit_customer_name' => 'nullable|string|max:255',
         ]);
 
         $cart = session()->get('pos_cart', []);
@@ -328,18 +334,33 @@ class PosController extends Controller
             }
         }
 
-        if ($amountPaid < $totalInclusive) {
+        $onCredit = $request->payment_method === 'credit';
+        if ($onCredit && ! $request->credit_customer_id && blank($request->credit_customer_name) && ! $selectedCustomer) {
+            return back()->with('error', 'Choose the customer who is taking this on credit.')->withInput();
+        }
+        $amountPaid = $onCredit ? 0 : $amountPaid;
+
+        if (! $onCredit && $amountPaid < $totalInclusive) {
             return back()->with('error', 'Amount paid is less than total.')->withInput();
         }
 
-        $change = round($amountPaid - $totalInclusive, 2);
+        $change = $onCredit ? 0 : round($amountPaid - $totalInclusive, 2);
 
         DB::beginTransaction();
         try {
+            $days = app(DailySheetService::class);
+            $sheet = $days->current(auth()->id());
+
+            $debtor = $onCredit && ! $request->credit_customer_id && filled($request->credit_customer_name)
+                ? Customer::create(['customer_code' => Customer::generateCustomerCode(), 'name' => $request->credit_customer_name, 'created_by' => auth()->id()])->id
+                : $request->credit_customer_id;
+
             $sale = Sale::create([
+                'daily_sheet_id'  => $sheet?->id,
                 'invoice_number'  => Sale::generateInvoiceNumber(),
                 'user_id'         => auth()->id(),
-                'customer_id'     => $selectedCustomer ? $selectedCustomer->id : null,
+                'customer_id'     => ($onCredit ? $debtor : null) ?? $selectedCustomer?->id,
+                'payment_status'  => $onCredit ? 'pending' : 'paid',
                 'subtotal'        => $subtotal,
                 'tax_amount'      => $tax,
                 'discount_amount' => $discountAmount,
@@ -371,12 +392,29 @@ class PosController extends Controller
                 ]);
 
                 $product = Product::find($item['id']);
-                $product->updateStock(
+                DailySheetService::quietly(fn () => $product->updateStock(
                     -$item['quantity'],
                     'sale',
                     $sale->invoice_number,
                     'Sold via POS'
-                );
+                ));
+            }
+
+            if ($onCredit) {
+                CreditTransaction::create([
+                    'customer_id' => $sale->customer_id,
+                    'daily_sheet_id' => $sheet?->id,
+                    'sale_id' => $sale->id,
+                    'transaction_date' => $sheet?->sheet_date ?? now(),
+                    'type' => CreditTransaction::TYPE_CREDIT,
+                    'amount' => $totalInclusive,
+                    'note' => $sale->invoice_number,
+                    'recorded_by' => auth()->id(),
+                ]);
+            }
+
+            if ($sheet) {
+                $days->syncTill($sheet);
             }
 
             if ($selectedCustomer) {

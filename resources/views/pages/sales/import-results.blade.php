@@ -5,8 +5,8 @@
     
     <!-- Summary Cards -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-        <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg p-4 text-white">
-            <p class="text-blue-100 text-sm">Period Days</p>
+        <div class="bg-gradient-to-br from-brand-500 to-brand-600 rounded-lg p-4 text-white">
+            <p class="text-brand-100 text-sm">Period Days</p>
             <p class="text-2xl font-bold">{{ $results['total_days'] }}</p>
         </div>
         <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-lg p-4 text-white">

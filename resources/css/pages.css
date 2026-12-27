@@ -1,1 +1,20 @@
-@tailwind base; @tailwind components; @tailwind utilities;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    input:where(:not([type='checkbox']):not([type='radio']):not([type='file'])), select, textarea {
+        @apply border border-gray-300 bg-white px-3 py-2;
+    }
+    .dark input:where(:not([type='checkbox']):not([type='radio']):not([type='file'])), .dark select, .dark textarea {
+        @apply border-gray-600 bg-gray-700 text-white;
+    }
+}
+
+/* Till: each kind of drink has its own colour (--tone, set on the card) */
+.product-card { @apply border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900; border-left: 6px solid var(--tone); }
+.product-icon { background: var(--tone); color: #fff; }
+.product-card .add-to-cart-btn { background: var(--tone); }
+.product-card .add-to-cart-btn:hover { filter: brightness(.88); }
+.mpesa-panel { background: #e6f6ea; color: #10401f; border: 1px solid #8fce9f; }
+.mpesa-panel input { background: #fff !important; color: #111827 !important; }

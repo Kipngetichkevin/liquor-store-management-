@@ -17,14 +17,14 @@
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Search</label>
                     <input type="text" name="search" value="{{ request('search') }}" 
-                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500"
                            placeholder="Category name...">
                 </div>
 
                 <!-- Status Filter -->
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Status</label>
-                    <select name="status" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <select name="status" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                         <option value="">All</option>
                         <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
                         <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>Inactive</option>
@@ -34,19 +34,19 @@
                 <!-- Sort -->
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Sort By</label>
-                    <select name="sort" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <select name="sort" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                         <option value="created_at" {{ request('sort', 'created_at') == 'created_at' ? 'selected' : '' }}>Date Added</option>
                         <option value="name" {{ request('sort') == 'name' ? 'selected' : '' }}>Name</option>
                     </select>
                     
-                    <select name="direction" class="w-full mt-2 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <select name="direction" class="w-full mt-2 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                         <option value="desc" {{ request('direction', 'desc') == 'desc' ? 'selected' : '' }}>Descending</option>
                         <option value="asc" {{ request('direction') == 'asc' ? 'selected' : '' }}>Ascending</option>
                     </select>
                 </div>
 
                 <div class="flex space-x-2">
-                    <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition shadow">
+                    <button type="submit" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg transition shadow">
                         Apply Filters
                     </button>
                     <a href="{{ route('categories.index') }}" class="flex-1 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-medium py-2 px-4 rounded-lg text-center transition shadow">
@@ -67,8 +67,8 @@
                         <p class="text-sm text-gray-500 dark:text-gray-400">Total Categories</p>
                         <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ $totalCategories ?? $categories->total() }}</p>
                     </div>
-                    <div class="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
-                        <i class="fas fa-tags text-blue-600 dark:text-blue-400"></i>
+                    <div class="p-3 bg-brand-100 dark:bg-brand-900 rounded-lg">
+                        <i class="fas fa-tags text-brand-600 dark:text-brand-400"></i>
                     </div>
                 </div>
             </div>
@@ -101,7 +101,7 @@
             <div class="flex flex-col sm:flex-row justify-between items-center mb-6">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4 sm:mb-0">Category List</h3>
                 @if(in_array(auth()->user()->role, ['admin', 'manager', 'stock_keeper']))
-                    <a href="{{ route('categories.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg inline-flex items-center shadow">
+                    <a href="{{ route('categories.create') }}" class="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg inline-flex items-center shadow">
                         <i class="fas fa-plus mr-2"></i> Add Category
                     </a>
                 @endif
@@ -141,7 +141,7 @@
                                     <td class="px-6 py-4">
                                         <div class="flex space-x-2">
                                             <!-- View – everyone can view -->
-                                            <a href="{{ route('categories.show', $category) }}" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300" title="View">
+                                            <a href="{{ route('categories.show', $category) }}" class="text-brand-600 hover:text-brand-900 dark:text-brand-400 dark:hover:text-brand-300" title="View">
                                                 <i class="fas fa-eye"></i>
                                             </a>
 
@@ -181,7 +181,7 @@
                         <h4 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">No categories found</h4>
                         <p class="text-gray-500 dark:text-gray-400 mb-4">Get started by adding your first category.</p>
                         @if(in_array(auth()->user()->role, ['admin', 'manager', 'stock_keeper']))
-                            <a href="{{ route('categories.create') }}" class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg shadow">
+                            <a href="{{ route('categories.create') }}" class="inline-flex items-center bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg shadow">
                                 <i class="fas fa-plus mr-2"></i> Add Category
                             </a>
                         @endif

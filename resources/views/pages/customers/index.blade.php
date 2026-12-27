@@ -17,14 +17,14 @@
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Search</label>
                     <input type="text" name="search" value="{{ request('search') }}" 
-                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500"
                            placeholder="Name, email, phone...">
                 </div>
 
                 <!-- Tier Filter -->
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tier</label>
-                    <select name="tier" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <select name="tier" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                         <option value="">All Tiers</option>
                         <option value="bronze" {{ request('tier') == 'bronze' ? 'selected' : '' }}>Bronze</option>
                         <option value="silver" {{ request('tier') == 'silver' ? 'selected' : '' }}>Silver</option>
@@ -36,7 +36,7 @@
                 <!-- Active Filter -->
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Status</label>
-                    <select name="active" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <select name="active" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                         <option value="">All</option>
                         <option value="active" {{ request('active') == 'active' ? 'selected' : '' }}>Active (last 6 months)</option>
                     </select>
@@ -45,21 +45,21 @@
                 <!-- Sort -->
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Sort By</label>
-                    <select name="sort" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <select name="sort" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                         <option value="created_at" {{ request('sort', 'created_at') == 'created_at' ? 'selected' : '' }}>Date Added</option>
                         <option value="name" {{ request('sort') == 'name' ? 'selected' : '' }}>Name</option>
                         <option value="total_spent" {{ request('sort') == 'total_spent' ? 'selected' : '' }}>Total Spent</option>
                         <option value="loyalty_points" {{ request('sort') == 'loyalty_points' ? 'selected' : '' }}>Loyalty Points</option>
                     </select>
                     
-                    <select name="direction" class="w-full mt-2 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <select name="direction" class="w-full mt-2 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                         <option value="desc" {{ request('direction', 'desc') == 'desc' ? 'selected' : '' }}>Descending</option>
                         <option value="asc" {{ request('direction') == 'asc' ? 'selected' : '' }}>Ascending</option>
                     </select>
                 </div>
 
                 <div class="flex space-x-2">
-                    <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition shadow">
+                    <button type="submit" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg transition shadow">
                         Apply Filters
                     </button>
                     <a href="{{ route('customers.index') }}" class="flex-1 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-medium py-2 px-4 rounded-lg text-center transition shadow">
@@ -80,8 +80,8 @@
                         <p class="text-sm text-gray-500 dark:text-gray-400">Total Customers</p>
                         <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ $stats['total'] }}</p>
                     </div>
-                    <div class="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
-                        <i class="fas fa-users text-blue-600 dark:text-blue-400"></i>
+                    <div class="p-3 bg-brand-100 dark:bg-brand-900 rounded-lg">
+                        <i class="fas fa-users text-brand-600 dark:text-brand-400"></i>
                     </div>
                 </div>
             </div>
@@ -174,7 +174,7 @@
                                     <td class="px-6 py-4">
                                         <div class="flex space-x-2">
                                             <!-- View – everyone can view -->
-                                            <a href="{{ route('customers.show', $customer) }}" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300" title="View">
+                                            <a href="{{ route('customers.show', $customer) }}" class="text-brand-600 hover:text-brand-900 dark:text-brand-400 dark:hover:text-brand-300" title="View">
                                                 <i class="fas fa-eye"></i>
                                             </a>
 

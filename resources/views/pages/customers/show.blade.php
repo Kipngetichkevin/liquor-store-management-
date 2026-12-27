@@ -28,9 +28,9 @@
 
             <!-- Quick Stats -->
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-                <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 text-center">
-                    <p class="text-sm text-blue-600 dark:text-blue-400">Total Spent</p>
-                    <p class="text-xl font-bold text-blue-700 dark:text-blue-300">KSh {{ number_format($customer->total_spent, 0) }}</p>
+                <div class="bg-brand-50 dark:bg-brand-900/20 rounded-lg p-4 text-center">
+                    <p class="text-sm text-brand-600 dark:text-brand-400">Total Spent</p>
+                    <p class="text-xl font-bold text-brand-700 dark:text-brand-300">KSh {{ number_format($customer->total_spent, 0) }}</p>
                 </div>
                 <div class="bg-green-50 dark:bg-green-900/20 rounded-lg p-4 text-center">
                     <p class="text-sm text-green-600 dark:text-green-400">Loyalty Points</p>
@@ -140,7 +140,7 @@
                                 </span>
                             @endif
                             @if($customer->email_opt_in)
-                                <span class="inline-flex items-center px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">
+                                <span class="inline-flex items-center px-3 py-1 bg-brand-100 text-brand-800 rounded-full text-sm">
                                     <i class="fas fa-check-circle mr-2"></i> Email Promotions
                                 </span>
                             @endif
@@ -176,8 +176,8 @@
                 </div>
                 
                 @if($customer->tier == 'bronze')
-                    <div class="mt-4 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                        <p class="text-sm text-blue-700 dark:text-blue-300">
+                    <div class="mt-4 p-3 bg-brand-50 dark:bg-brand-900/20 rounded-lg">
+                        <p class="text-sm text-brand-700 dark:text-brand-300">
                             <i class="fas fa-info-circle mr-2"></i>
                             Spend KSh {{ number_format(10000 - $customer->total_spent, 0) }} more to reach Silver tier (5% discount)
                         </p>
@@ -257,7 +257,7 @@
                                 <td class="px-6 py-4 font-medium">KSh {{ number_format($sale->total_amount, 0) }}</td>
                                 <td class="px-6 py-4">{{ floor($sale->total_amount / 100) }}</td>
                                 <td class="px-6 py-4">
-                                    <a href="{{ route('sales.show', $sale) }}" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300">
+                                    <a href="{{ route('sales.show', $sale) }}" class="text-brand-600 hover:text-brand-900 dark:text-brand-400 dark:hover:text-brand-300">
                                         <i class="fas fa-eye"></i>
                                     </a>
                                 </td>
@@ -270,7 +270,7 @@
             <div class="text-center py-8">
                 <i class="fas fa-shopping-bag text-4xl text-gray-300 dark:text-gray-600 mb-3"></i>
                 <p class="text-gray-500 dark:text-gray-400">No purchase history yet</p>
-                <a href="{{ route('pos.index') }}?customer={{ $customer->id }}" class="inline-flex items-center mt-3 text-blue-600 hover:underline">
+                <a href="{{ route('pos.index') }}?customer={{ $customer->id }}" class="inline-flex items-center mt-3 text-brand-600 hover:underline">
                     <i class="fas fa-plus mr-1"></i> Create first sale
                 </a>
             </div>

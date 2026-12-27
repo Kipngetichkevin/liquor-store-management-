@@ -96,7 +96,7 @@
 <body>
     <div class="receipt">
         <div class="header">
-            <h2>{{ strtoupper(App\Models\Setting::read('shop_name', 'Liquor Store')) }}</h2>
+            <h2>{{ strtoupper(App\Models\Setting::shop()) }}</h2>
             <p>Point of Sale Receipt</p>
         </div>
 

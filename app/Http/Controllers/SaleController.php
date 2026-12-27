@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Sale;
 use App\Models\SaleItem;
 use App\Models\Product;
+use App\Models\CreditTransaction;
+use App\Services\DailySheetService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -403,21 +405,29 @@ class SaleController extends Controller
             return back()->with('error', 'Sale is already cancelled.');
         }
 
+        if ($sale->dailySheet?->isClosed()) {
+            return back()->with('error', 'The day of this sale is already completed. Reopen ' . $sale->dailySheet->sheet_date->format('D d M') . ' first, then void the sale.');
+        }
+
         DB::beginTransaction();
         try {
             foreach ($sale->items as $item) {
                 $product = Product::find($item->product_id);
                 if ($product) {
-                    $product->updateStock(
+                    DailySheetService::quietly(fn () => $product->updateStock(
                         $item->quantity,
                         'return',
                         $sale->invoice_number,
                         'Sale voided'
-                    );
+                    ));
                 }
             }
 
             $sale->update(['status' => 'cancelled']);
+            CreditTransaction::where('sale_id', $sale->id)->delete(); // the customer no longer owes for it
+            if ($sale->dailySheet) {
+                app(DailySheetService::class)->syncTill($sale->dailySheet);
+            }
             DB::commit();
 
             // Log activity

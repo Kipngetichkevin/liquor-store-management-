@@ -50,11 +50,20 @@ function save(book, tab) {
     const place = {};
     sheet.getRange(2, 1, last - 1, 1).getDisplayValues().forEach(function (cell, i) { place[cell[0]] = i + 2; });
     extra = [];
+    const updates = [];
     rows.forEach(function (row, i) {
       const line = place[tab.rows[i][0]];
-      if (line) sheet.getRange(line, 1, 1, width).setValues([row]);
+      if (line) updates.push({ line: line, row: row });
       else extra.push(row);
     });
+    // Rows that follow each other are written together, which is much faster.
+    updates.sort(function (a, b) { return a.line - b.line; });
+    for (let i = 0; i < updates.length;) {
+      let n = 1;
+      while (i + n < updates.length && updates[i + n].line === updates[i].line + n) n++;
+      sheet.getRange(updates[i].line, 1, n, width).setValues(updates.slice(i, i + n).map(function (u) { return u.row; }));
+      i += n;
+    }
   }
 
   if (extra.length === 0) return;

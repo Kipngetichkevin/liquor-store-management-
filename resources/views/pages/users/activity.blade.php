@@ -16,7 +16,7 @@
             </p>
         </div>
         <div class="mt-4 md:mt-0 flex space-x-2">
-            <a href="{{ route('users.show', $user) }}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+            <a href="{{ route('users.show', $user) }}" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                 <i class="fas fa-arrow-left mr-2"></i> Back to User
             </a>
         </div>
@@ -52,7 +52,7 @@
                             <td class="px-6 py-4">
                                 {{ $log->description ?? $log->module . ' ' . $log->action }}
                                 @if($log->old_values || $log->new_values)
-                                    <button onclick="showDetails({{ $log->id }})" class="ml-2 text-blue-600 hover:text-blue-900">
+                                    <button onclick="showDetails({{ $log->id }})" class="ml-2 text-brand-600 hover:text-brand-900">
                                         <i class="fas fa-info-circle"></i>
                                     </button>
                                     

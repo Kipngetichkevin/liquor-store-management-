@@ -81,7 +81,7 @@
                                         @endif
                                     </td>
                                     <td class="px-6 py-4">
-                                        <a href="{{ route('products.show', $product) }}" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300">
+                                        <a href="{{ route('products.show', $product) }}" class="text-brand-600 hover:text-brand-900 dark:text-brand-400 dark:hover:text-brand-300">
                                             <i class="fas fa-eye"></i>
                                         </a>
                                     </td>
@@ -94,7 +94,7 @@
                     <div class="text-center py-8 bg-gray-50 dark:bg-gray-700 rounded-lg">
                         <i class="fas fa-box-open text-4xl text-gray-400 dark:text-gray-500 mb-3"></i>
                         <p class="text-gray-600 dark:text-gray-400">No products in this category yet.</p>
-                        <a href="{{ route('products.create') }}?category_id={{ $category->id }}" class="inline-flex items-center mt-3 text-sm text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">
+                        <a href="{{ route('products.create') }}?category_id={{ $category->id }}" class="inline-flex items-center mt-3 text-sm text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
                             <i class="fas fa-plus mr-1"></i> Add Product
                         </a>
                     </div>
@@ -134,9 +134,9 @@
                         <p class="text-xs text-gray-500 dark:text-gray-400">Update details</p>
                     </div>
                 </a>
-                <a href="{{ route('products.create') }}?category_id={{ $category->id }}" class="flex items-center p-3 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg border border-blue-200 dark:border-blue-800 transition-colors group">
-                    <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
-                        <i class="fas fa-plus text-blue-600 dark:text-blue-400"></i>
+                <a href="{{ route('products.create') }}?category_id={{ $category->id }}" class="flex items-center p-3 bg-brand-50 dark:bg-brand-900/30 hover:bg-brand-100 dark:hover:bg-brand-900/50 rounded-lg border border-brand-200 dark:border-brand-800 transition-colors group">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 dark:bg-brand-900 flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                        <i class="fas fa-plus text-brand-600 dark:text-brand-400"></i>
                     </div>
                     <div>
                         <span class="font-medium text-gray-800 dark:text-white">Add Product</span>

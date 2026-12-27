@@ -1,253 +1,81 @@
-﻿<!-- Sidebar -->
-<aside id="sidebar" class="fixed top-0 left-0 z-40 w-64 h-screen pt-16 transition-all duration-300 -translate-x-full bg-white border-r border-gray-200 md:translate-x-0 dark:bg-gray-800 dark:border-gray-700">
-    <div class="h-full px-3 pb-4 overflow-y-auto bg-white dark:bg-gray-800">
-        <ul class="space-y-2 font-medium">
-            <!-- Dashboard (everyone) -->
-            <li>
-                <a href="{{ route('dashboard') }}" class="flex items-center p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group {{ request()->routeIs('dashboard') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                    <i class="fas fa-tachometer-alt w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                    <span class="ml-3 sidebar-text">Dashboard</span>
-                </a>
-            </li>
+@php
+    $role = auth()->user()->role;
+    $isBoss = in_array($role, ['admin', 'manager']);
+    $isStock = in_array($role, ['admin', 'manager', 'stock_keeper']);
+    $isCashier = $role === 'cashier';
 
-            <!-- Products – admin, manager, stock keeper -->
-            @if(in_array(auth()->user()->role, ['admin', 'manager', 'stock_keeper']))
-            <li>
-                <a href="{{ route('products.index') }}" class="flex items-center p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group {{ request()->routeIs('products.*') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                    <i class="fas fa-wine-bottle w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                    <span class="ml-3 sidebar-text">Products</span>
-                    @if(request()->routeIs('products.*'))
-                        <span class="ml-auto w-2 h-2 bg-blue-600 rounded-full"></span>
-                    @endif
-                </a>
-            </li>
-            @endif
+    // [label, route, icon, active-pattern]
+    $sections = [];
+    $sections[] = ['Daily work', array_values(array_filter([
+        $isBoss ? ['Dashboard', 'dashboard', 'fa-gauge-high', 'dashboard'] : null,
+        in_array($role, ['admin', 'manager', 'cashier']) ? ['Till', 'pos.index', 'fa-cash-register', 'pos.*'] : null,
+        in_array($role, ['admin', 'manager', 'cashier']) ? [$isCashier ? "Today's Sheet" : 'Daily Stock Sheet', 'daily-sheets.index', 'fa-clipboard-list', 'daily-sheets.*'] : null,
+        in_array($role, ['admin', 'manager', 'cashier']) ? ['Customer Debts', 'credit.index', 'fa-hand-holding-dollar', 'credit.*'] : null,
+        in_array($role, ['admin', 'manager', 'cashier']) ? ['Customers', 'customers.index', 'fa-users', 'customers.*'] : null,
+    ]))];
+    if ($isStock) {
+        $sections[] = ['Stock', [
+            ['Products', 'products.index', 'fa-wine-bottle', 'products.*'],
+            ['Categories', 'categories.index', 'fa-tags', 'categories.*'],
+            ['Inventory', 'inventory.index', 'fa-boxes-stacked', 'inventory.*'],
+            ['Suppliers', 'suppliers.index', 'fa-truck', 'suppliers.*'],
+            ['Purchase Orders', 'purchase-orders.index', 'fa-file-invoice', 'purchase-orders.*'],
+        ]];
+    }
+    if ($isBoss) {
+        $sections[] = ['Reports', [
+            ['Till sales', 'sales.index', 'fa-receipt', 'sales.index'],
+            ['Weekly sales', 'sales.weekly', 'fa-chart-line', 'sales.weekly'],
+            ['Monthly sales', 'sales.monthly', 'fa-calendar-days', 'sales.monthly'],
+            ['Product sales', 'reports.products', 'fa-ranking-star', 'reports.products'],
+            ['Till profit', 'reports.profit', 'fa-coins', 'reports.profit'],
+        ]];
+        $sections[] = ['Admin', array_values(array_filter([
+            ['Users', 'users.index', 'fa-user-gear', 'users.index'],
+            ['Activity log', 'users.activity.all', 'fa-clock-rotate-left', 'users.activity.all'],
+            $role === 'admin' ? ['Settings', 'settings.edit', 'fa-gear', 'settings.*'] : null,
+        ]))];
+    }
+@endphp
+<aside id="sidebar" class="fixed top-0 left-0 z-40 w-64 h-screen pt-16 transition-all duration-300 -translate-x-full md:translate-x-0 bg-gradient-to-b from-brand-950 via-brand-900 to-brand-950 text-brand-100 shadow-xl">
+    <div class="h-full px-3 pb-4 overflow-y-auto flex flex-col">
+        <div class="mx-1 mt-4 mb-5 rounded-xl bg-white/5 ring-1 ring-white/10 p-3 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-brand-950 font-bold flex items-center justify-center">
+                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+            </div>
+            <div class="min-w-0">
+                <p class="text-sm font-semibold text-white truncate">{{ auth()->user()->name }}</p>
+                <p class="text-xs text-brand-300 capitalize">{{ $isCashier ? 'Attendant' : str_replace('_', ' ', $role) }}</p>
+            </div>
+        </div>
 
-            <!-- Categories – admin, manager, stock keeper -->
-            @if(in_array(auth()->user()->role, ['admin', 'manager', 'stock_keeper']))
-            <li>
-                <a href="{{ route('categories.index') }}" class="flex items-center p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group {{ request()->routeIs('categories.*') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                    <i class="fas fa-tags w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                    <span class="ml-3 sidebar-text">Categories</span>
-                    @if(request()->routeIs('categories.*'))
-                        <span class="ml-auto w-2 h-2 bg-blue-600 rounded-full"></span>
-                    @endif
-                </a>
-            </li>
-            @endif
+        <nav class="flex-1 space-y-5">
+            @foreach($sections as [$title, $links])
+                @if(count($links))
+                    <div>
+                        <p class="px-3 mb-1 text-[11px] font-semibold uppercase tracking-wider text-brand-400">{{ $title }}</p>
+                        <ul class="space-y-0.5">
+                            @foreach($links as [$label, $route, $icon, $pattern])
+                                <li>
+                                    <a href="{{ route($route) }}"
+                                       class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition {{ request()->routeIs($pattern) ? 'bg-gradient-to-r from-gold-500 to-gold-400 text-brand-950 font-semibold shadow' : 'text-brand-100 hover:bg-white/10 hover:text-white' }}">
+                                        <i class="fas {{ $icon }} w-5 text-center {{ request()->routeIs($pattern) ? '' : 'text-brand-300' }}"></i>
+                                        <span class="sidebar-text">{{ $label }}</span>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+            @endforeach
+        </nav>
 
-            <!-- Suppliers – admin, manager, stock keeper -->
-            @if(in_array(auth()->user()->role, ['admin', 'manager', 'stock_keeper']))
-            <li>
-                <a href="{{ route('suppliers.index') }}" class="flex items-center p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group {{ request()->routeIs('suppliers.*') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                    <i class="fas fa-truck w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                    <span class="ml-3 sidebar-text">Suppliers</span>
-                    @if(request()->routeIs('suppliers.*'))
-                        <span class="ml-auto w-2 h-2 bg-blue-600 rounded-full"></span>
-                    @endif
-                </a>
-            </li>
-            @endif
-
-            <!-- Inventory – admin, manager, stock keeper -->
-            @if(in_array(auth()->user()->role, ['admin', 'manager', 'stock_keeper']))
-            <li>
-                <a href="{{ route('inventory.index') }}" class="flex items-center p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group {{ request()->routeIs('inventory.*') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                    <i class="fas fa-boxes w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                    <span class="ml-3 sidebar-text">Inventory</span>
-                    @if(request()->routeIs('inventory.*'))
-                        <span class="ml-auto w-2 h-2 bg-blue-600 rounded-full"></span>
-                    @endif
-                </a>
-            </li>
-            @endif
-
-            <!-- Purchase Orders – admin, manager, stock keeper -->
-            @if(in_array(auth()->user()->role, ['admin', 'manager', 'stock_keeper']))
-            <li>
-                <a href="{{ route('purchase-orders.index') }}" class="flex items-center p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group {{ request()->routeIs('purchase-orders.*') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                    <i class="fas fa-shopping-cart w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                    <span class="ml-3 sidebar-text">Purchase Orders</span>
-                    @if(request()->routeIs('purchase-orders.*'))
-                        <span class="ml-auto w-2 h-2 bg-blue-600 rounded-full"></span>
-                    @endif
-                </a>
-            </li>
-            @endif
-
-            <!-- POS – admin, manager, cashier -->
-            @if(in_array(auth()->user()->role, ['admin', 'manager', 'cashier']))
-            <li>
-                <a href="{{ route('pos.index') }}" class="flex items-center p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group {{ request()->routeIs('pos.*') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                    <i class="fas fa-shopping-cart w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                    <span class="ml-3 sidebar-text">Point of Sale</span>
-                    @if(request()->routeIs('pos.*'))
-                        <span class="ml-auto w-2 h-2 bg-blue-600 rounded-full"></span>
-                    @endif
-                </a>
-            </li>
-            @endif
-
-            <!-- Customers – admin, manager, cashier -->
-            @if(in_array(auth()->user()->role, ['admin', 'manager', 'cashier']))
-            <li>
-                <a href="{{ route('customers.index') }}" class="flex items-center p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group {{ request()->routeIs('customers.*') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                    <i class="fas fa-users w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                    <span class="ml-3 sidebar-text">Customers</span>
-                    @if(request()->routeIs('customers.*'))
-                        <span class="ml-auto w-2 h-2 bg-blue-600 rounded-full"></span>
-                    @endif
-                </a>
-            </li>
-            @endif
-
-            <!-- Users – admin, manager -->
-            @if(in_array(auth()->user()->role, ['admin', 'manager']))
-            <li>
-                <a href="{{ route('users.index') }}" class="flex items-center p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group {{ request()->routeIs('users.*') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                    <i class="fas fa-users-cog w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                    <span class="ml-3 sidebar-text">Users</span>
-                    @if(request()->routeIs('users.*'))
-                        <span class="ml-auto w-2 h-2 bg-blue-600 rounded-full"></span>
-                    @endif
-                </a>
-            </li>
-            @endif
-
-            <!-- Sales Reports (existing dropdown) – admin, manager -->
-            @if(in_array(auth()->user()->role, ['admin', 'manager']))
-            <li x-data="{ open: {{ request()->routeIs('sales.*') ? 'true' : 'false' }} }">
-                <button @click="open = !open" class="flex items-center w-full p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group">
-                    <i class="fas fa-chart-line w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                    <span class="flex-1 ml-3 text-left sidebar-text">Sales Reports</span>
-                    <i class="fas fa-chevron-down text-gray-500 dark:text-gray-400 transition-transform duration-200" :class="{ 'rotate-180': open }"></i>
-                </button>
-                <ul x-show="open" x-collapse class="pl-4 mt-1 space-y-1">
-                    <li>
-                        <a href="{{ route('sales.index') }}" class="flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 {{ request()->routeIs('sales.index') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                            <i class="fas fa-list w-4 h-4 mr-2"></i> All Sales
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('sales.daily') }}" class="flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 {{ request()->routeIs('sales.daily') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                            <i class="fas fa-calendar-day w-4 h-4 mr-2"></i> Daily Report
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('sales.weekly') }}" class="flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 {{ request()->routeIs('sales.weekly') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                            <i class="fas fa-calendar-week w-4 h-4 mr-2"></i> Weekly Report
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('sales.monthly') }}" class="flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 {{ request()->routeIs('sales.monthly') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                            <i class="fas fa-calendar-alt w-4 h-4 mr-2"></i> Monthly Report
-                        </a>
-                    </li>
-                    <!-- IMPORT LINK -->
-                    <li>
-                        <a href="{{ route('sales.import.form') }}" class="flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 {{ request()->routeIs('sales.import*') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                            <i class="fas fa-upload w-4 h-4 mr-2"></i> Import Sales Data
-                        </a>
-                    </li>
-                </ul>
-            </li>
-            @endif
-
-            <!-- 👇 NEW REPORTS DROPDOWN – admin, manager -->
-            @if(in_array(auth()->user()->role, ['admin', 'manager']))
-            <li x-data="{ open: {{ request()->routeIs('reports.*') ? 'true' : 'false' }} }">
-                <button @click="open = !open" class="flex items-center w-full p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group">
-                    <i class="fas fa-chart-bar w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                    <span class="flex-1 ml-3 text-left sidebar-text">Reports</span>
-                    <i class="fas fa-chevron-down text-gray-500 dark:text-gray-400 transition-transform duration-200" :class="{ 'rotate-180': open }"></i>
-                </button>
-                <ul x-show="open" x-collapse class="pl-4 mt-1 space-y-1">
-                    <li>
-                        <a href="{{ route('reports.products') }}" class="flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 {{ request()->routeIs('reports.products') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                            <i class="fas fa-cube w-4 h-4 mr-2"></i> Product Sales
-                        </a>
-                    </li>
-                    <li>
-                        <a href="{{ route('reports.profit') }}" class="flex items-center p-2 text-sm text-gray-700 rounded-lg hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 {{ request()->routeIs('reports.profit') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                            <i class="fas fa-coins w-4 h-4 mr-2"></i> Profit & Loss
-                        </a>
-                    </li>
-                </ul>
-            </li>
-            @endif
-
-            <!-- Settings – admin -->
-            @if(auth()->user()->isAdmin())
-            <li>
-                <a href="{{ route('settings.edit') }}" class="flex items-center p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group {{ request()->routeIs('settings.*') ? 'bg-gray-100 dark:bg-gray-700' : '' }}">
-                    <i class="fas fa-cog w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                    <span class="ml-3 sidebar-text">Settings</span>
-                </a>
-            </li>
-            @endif
-
-            <!-- Divider -->
-            <li class="pt-4 mt-4 border-t border-gray-200 dark:border-gray-700"></li>
-
-            <!-- Logout (everyone) -->
-            <li>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="w-full flex items-center p-3 text-gray-900 rounded-lg hover:bg-gray-100 dark:text-white dark:hover:bg-gray-700 group">
-                        <i class="fas fa-sign-out-alt w-5 h-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"></i>
-                        <span class="ml-3 sidebar-text">Logout</span>
-                    </button>
-                </form>
-            </li>
-        </ul>
+        <form method="POST" action="{{ route('logout') }}" class="mt-6 pt-4 border-t border-white/10">
+            @csrf
+            <button type="submit" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-brand-200 hover:bg-white/10 hover:text-white">
+                <i class="fas fa-right-from-bracket w-5 text-center"></i>
+                <span class="sidebar-text">Sign out</span>
+            </button>
+        </form>
     </div>
 </aside>
-
-<style>
-    /* Sidebar collapsed state styling */
-    .sidebar-collapsed #sidebar {
-        width: 5rem !important;
-    }
-    .sidebar-collapsed #sidebar .sidebar-text {
-        display: none;
-    }
-    .sidebar-collapsed #sidebar .ml-auto {
-        display: none;
-    }
-    .sidebar-collapsed #sidebar .fixed.bottom-0 {
-        width: 5rem !important;
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
-    }
-    .sidebar-collapsed #sidebar .fixed.bottom-0 .sidebar-text {
-        display: none;
-    }
-    .sidebar-collapsed #sidebar .fa-chevron-down {
-        display: none;
-    }
-</style>
-
-<!-- Alpine.js for dropdowns -->
-<script src="{{ asset('assets/alpine.min.js') }}" defer></script>
-
-<script>
-    // Dark mode toggle (must be globally accessible)
-    window.toggleDarkMode = function() {
-        const html = document.documentElement;
-        if (html.classList.contains('dark')) {
-            html.classList.remove('dark');
-            localStorage.setItem('theme', 'light');
-        } else {
-            html.classList.add('dark');
-            localStorage.setItem('theme', 'dark');
-        }
-    };
-
-    // Set initial theme
-    document.addEventListener('DOMContentLoaded', function() {
-        const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        if (theme === 'dark') {
-            document.documentElement.classList.add('dark');
-        }
-    });
-</script>

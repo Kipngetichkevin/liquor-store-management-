@@ -22,7 +22,7 @@
                 <!-- Supplier -->
                 <div>
                     <label for="supplier_id" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Supplier <span class="text-red-500">*</span></label>
-                    <select name="supplier_id" id="supplier_id" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                    <select name="supplier_id" id="supplier_id" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500" required>
                         <option value="">Select Supplier</option>
                         @foreach($suppliers as $supplier)
                             <option value="{{ $supplier->id }}" {{ old('supplier_id', $purchaseOrder->supplier_id) == $supplier->id ? 'selected' : '' }}>{{ $supplier->name }}</option>
@@ -34,20 +34,20 @@
                 <div>
                     <label for="order_date" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Order Date <span class="text-red-500">*</span></label>
                     <input type="date" name="order_date" id="order_date" value="{{ old('order_date', $purchaseOrder->order_date->format('Y-m-d')) }}" 
-                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500" required>
                 </div>
 
                 <!-- Expected Date -->
                 <div>
                     <label for="expected_date" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Expected Date</label>
                     <input type="date" name="expected_date" id="expected_date" value="{{ old('expected_date', $purchaseOrder->expected_date?->format('Y-m-d')) }}" 
-                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                 </div>
 
                 <!-- Notes (full width) -->
                 <div class="md:col-span-3">
                     <label for="notes" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Notes</label>
-                    <textarea name="notes" id="notes" rows="2" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">{{ old('notes', $purchaseOrder->notes) }}</textarea>
+                    <textarea name="notes" id="notes" rows="2" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">{{ old('notes', $purchaseOrder->notes) }}</textarea>
                 </div>
             </div>
 
@@ -55,7 +55,7 @@
             <div class="mb-6">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Order Items</h3>
-                    <button type="button" id="add-item" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg inline-flex items-center shadow-sm text-sm">
+                    <button type="button" id="add-item" class="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg inline-flex items-center shadow-sm text-sm">
                         <i class="fas fa-plus mr-2"></i> Add Item
                     </button>
                 </div>
@@ -118,15 +118,15 @@
 
         row.innerHTML = `
             <td class="px-6 py-3">
-                <select name="items[${itemIndex}][product_id]" class="item-product w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                <select name="items[${itemIndex}][product_id]" class="item-product w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500" required>
                     ${options}
                 </select>
             </td>
             <td class="px-6 py-3">
-                <input type="number" name="items[${itemIndex}][quantity]" value="${quantity}" min="1" class="item-quantity w-24 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                <input type="number" name="items[${itemIndex}][quantity]" value="${quantity}" min="1" class="item-quantity w-24 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500" required>
             </td>
             <td class="px-6 py-3">
-                <input type="number" step="0.01" name="items[${itemIndex}][unit_cost]" value="${unitCost}" min="0" class="item-cost w-32 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                <input type="number" step="0.01" name="items[${itemIndex}][unit_cost]" value="${unitCost}" min="0" class="item-cost w-32 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500" required>
             </td>
             <td class="px-6 py-3">
                 <span class="item-total">0.00</span>

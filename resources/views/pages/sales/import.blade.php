@@ -21,16 +21,16 @@
                         Excel Files (with daily tabs)
                     </label>
                     <input type="file" name="stock_files[]" accept=".xlsx,.xls" multiple required
-                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                         Select multiple Excel files (one per month). Files should be named like:
                     </p>
-                    <p class="text-xs text-blue-500 mt-1">
+                    <p class="text-xs text-brand-500 mt-1">
                         📁 january_2026.xlsx, february_2026.xlsx, march_2026.xlsx
                     </p>
                 </div>
 
-                <button type="submit" class="w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                <button type="submit" class="w-full px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                     <i class="fas fa-upload mr-2"></i> Upload Stock Files
                 </button>
             </form>
@@ -54,7 +54,7 @@
                         Supplier Cost Sheets (CSV)
                     </label>
                     <input type="file" name="cost_files[]" accept=".csv,.txt" multiple required
-                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                     <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                         Select multiple CSV files (one per month). Should contain: ITEMS, BUYING PRICE
                     </p>
@@ -81,7 +81,7 @@
             
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Select Range</label>
-                <select id="period-select" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <select id="period-select" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                     <option value="month">Single Month</option>
                     <option value="quarter">Quarter (3 months)</option>
                     <option value="half">Half Year (6 months)</option>
@@ -93,11 +93,11 @@
             <div id="custom-range" class="hidden space-y-3 mb-4">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">From</label>
-                    <input type="month" id="from-month" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <input type="month" id="from-month" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">To</label>
-                    <input type="month" id="to-month" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <input type="month" id="to-month" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                 </div>
             </div>
 
@@ -105,7 +105,7 @@
                 <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">📂 Uploaded Files</p>
                 @if(session('stock_filenames'))
                     <div class="mb-2">
-                        <p class="text-xs text-blue-600 dark:text-blue-400">Stock Files:</p>
+                        <p class="text-xs text-brand-600 dark:text-brand-400">Stock Files:</p>
                         <ul class="text-xs text-gray-600 dark:text-gray-400 list-disc list-inside">
                             @foreach(session('stock_filenames') as $file)
                                 <li>{{ $file }}</li>
@@ -140,7 +140,7 @@
                     Click below to generate your report.
                 </p>
                 <div class="flex flex-wrap justify-center gap-4">
-                    <a href="{{ route('sales.import.analyze') }}?period=month" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                    <a href="{{ route('sales.import.analyze') }}?period=month" class="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                         <i class="fas fa-calendar-day mr-2"></i> This Month
                     </a>
                     <a href="{{ route('sales.import.analyze') }}?period=quarter" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg transition shadow">
@@ -155,9 +155,9 @@
     @endif
 
     <!-- Quick Instructions -->
-    <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-        <h4 class="text-sm font-medium text-blue-800 dark:text-blue-300 mb-2">📋 How It Works</h4>
-        <ul class="text-xs text-blue-600 dark:text-blue-400 list-disc list-inside space-y-1">
+    <div class="bg-brand-50 dark:bg-brand-900/20 border border-brand-200 dark:border-brand-800 rounded-lg p-4">
+        <h4 class="text-sm font-medium text-brand-800 dark:text-brand-300 mb-2">📋 How It Works</h4>
+        <ul class="text-xs text-brand-600 dark:text-brand-400 list-disc list-inside space-y-1">
             <li>Step 1: Upload multiple Stock Excel files (one per month) – all with daily tabs</li>
             <li>Step 2: Upload multiple Cost CSV files (one per month) – with supplier prices</li>
             <li>Step 3: Select analysis period and click generate</li>

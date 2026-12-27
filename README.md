@@ -19,6 +19,13 @@ A **Laravel** web app for running a liquor store end to end – **POS checkout**
 - **M-Pesa till payments** – the till number and amount are shown at checkout, the cashier types the M-Pesa code, and each code can be used for one sale only
 - **M-Pesa payment requests (STK Push)** – built for Buy Goods tills and switched on by adding your own Daraja keys under *Settings*. Tested with simulated Safaricom replies, not yet with a live till
 
+### 📋 Daily stock sheet & cash-up
+- One sheet per trading day: **opening, added, sold, closing** for every product
+- **Till sales fill in by themselves**, and staff type only what was sold without the till
+- **Cash-up** compares M-Pesa and cash with the expected money and asks for a reason when they differ
+- **Expenses, customer debts and delivery receipt photos**, and a **weekly shelf count** that shows missing bottles
+- Completing a day locks it and opens the next one with the closing stock
+
 ### 📦 Inventory & purchasing
 - **Products and categories** with SKU, status and stock fields
 - **Stock movement history** for every product
@@ -30,7 +37,7 @@ A **Laravel** web app for running a liquor store end to end – **POS checkout**
 - Customer history linked to sales
 
 ### 📊 Dashboard & reports
-- Dashboard with **live stats, charts, recent activity and quick actions**
+- **Owner dashboard** from the completed days: sales, profit, shortages, debts, top sellers and low stock
 - **Daily, weekly and monthly sales reports**, **profit report** (after tax and stock cost) and **export**
 
 ### 🔐 Users & security
@@ -78,7 +85,7 @@ Sign in as an admin, open **Settings** and enter the till number. That is enough
 
 ### Google Sheet backup
 
-Off until an admin connects it under **Settings → Google Sheet backup**. Sales, items sold, daily totals, stock and stock changes are then copied to the owner's own sheet about once a minute, one way only. With no internet, changes wait and are sent later. On a website, run Laravel's scheduler from cron. Tested against a simulated Google Sheet.
+Off until an admin connects it under **Settings → Google Sheet backup**. Daily sheets, till sales, stock and stock changes are then copied to the owner's own sheet about once a minute, one way only. With no internet, changes wait and are sent later. On a website, run Laravel's scheduler from cron. Tested against a simulated Google Sheet.
 
 ### Windows installer
 
@@ -94,13 +101,11 @@ The styles are prebuilt so the system works offline. After changing Tailwind cla
 
 All data shown is made up.
 
-| Dashboard | Point of sale |
+| Owner dashboard | Till |
 |---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Point of sale](docs/screenshots/pos.png) |
-| **Stock levels** | **Weekly sales** |
-| ![Stock levels](docs/screenshots/inventory.png) | ![Weekly sales](docs/screenshots/weekly.png) |
-| **Profit and loss** | |
-| ![Profit and loss](docs/screenshots/profit.png) | |
+| ![Owner dashboard](docs/screenshots/dashboard.png) | ![Till](docs/screenshots/pos.png) |
+| **Daily stock sheet** | **Stock levels** |
+| ![Daily stock sheet](docs/screenshots/daily-sheet.png) | ![Stock levels](docs/screenshots/inventory.png) |
 
 ---
 

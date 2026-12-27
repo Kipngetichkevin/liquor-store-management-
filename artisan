@@ -4,6 +4,9 @@
 use Illuminate\Foundation\Application;
 use Symfony\Component\Console\Input\ArgvInput;
 
+// PHP 8.5: hide deprecation notices from older packages (they are harmless)
+error_reporting(E_ALL & ~E_DEPRECATED);
+
 define('LARAVEL_START', microtime(true));
 
 // Register the Composer autoloader...

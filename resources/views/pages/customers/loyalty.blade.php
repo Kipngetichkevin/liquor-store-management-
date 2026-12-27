@@ -9,10 +9,10 @@
 <div class="max-w-7xl mx-auto">
     <!-- Summary Cards -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-        <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl shadow-lg p-6 text-white">
-            <p class="text-blue-100 mb-1">Total Points Issued</p>
+        <div class="bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl shadow-lg p-6 text-white">
+            <p class="text-brand-100 mb-1">Total Points Issued</p>
             <p class="text-3xl font-bold">{{ number_format($totalPoints, 0) }}</p>
-            <p class="text-blue-200 text-sm mt-2">across all customers</p>
+            <p class="text-brand-200 text-sm mt-2">across all customers</p>
         </div>
         <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl shadow-lg p-6 text-white">
             <p class="text-green-100 mb-1">Total Customer Spend</p>
@@ -70,7 +70,7 @@
                         <span class="text-sm text-gray-500 ml-2">customers</span>
                     </div>
                 </div>
-                <div class="flex items-center justify-between p-3 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                <div class="flex items-center justify-between p-3 bg-purple-50 dark:bg-brand-900/20 rounded-lg">
                     <div class="flex items-center">
                         <div class="w-3 h-3 rounded-full bg-purple-500 mr-3"></div>
                         <span class="font-medium text-gray-800 dark:text-white">Platinum</span>
@@ -93,7 +93,7 @@
                 @forelse($topCustomers as $customer)
                     <div class="flex items-center justify-between p-3 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
                         <div class="flex items-center">
-                            <div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center mr-3 font-bold text-blue-600 dark:text-blue-400">
+                            <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900 flex items-center justify-center mr-3 font-bold text-brand-600 dark:text-brand-400">
                                 {{ $loop->iteration }}
                             </div>
                             <div>
@@ -155,11 +155,11 @@
                 <i class="fas fa-user-plus text-green-600 dark:text-green-400 mr-2"></i>
                 <span class="font-medium text-gray-800 dark:text-white">Add Customer</span>
             </a>
-            <a href="{{ route('customers.index') }}" class="flex items-center justify-center p-4 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg border border-blue-200 dark:border-blue-800 transition-colors">
-                <i class="fas fa-users text-blue-600 dark:text-blue-400 mr-2"></i>
+            <a href="{{ route('customers.index') }}" class="flex items-center justify-center p-4 bg-brand-50 dark:bg-brand-900/30 hover:bg-brand-100 dark:hover:bg-brand-900/50 rounded-lg border border-brand-200 dark:border-brand-800 transition-colors">
+                <i class="fas fa-users text-brand-600 dark:text-brand-400 mr-2"></i>
                 <span class="font-medium text-gray-800 dark:text-white">View All Customers</span>
             </a>
-            <a href="{{ route('pos.index') }}" class="flex items-center justify-center p-4 bg-purple-50 dark:bg-purple-900/30 hover:bg-purple-100 dark:hover:bg-purple-900/50 rounded-lg border border-purple-200 dark:border-purple-800 transition-colors">
+            <a href="{{ route('pos.index') }}" class="flex items-center justify-center p-4 bg-purple-50 dark:bg-brand-900/30 hover:bg-purple-100 dark:hover:bg-brand-900/50 rounded-lg border border-purple-200 dark:border-brand-800 transition-colors">
                 <i class="fas fa-shopping-cart text-purple-600 dark:text-purple-400 mr-2"></i>
                 <span class="font-medium text-gray-800 dark:text-white">New Sale</span>
             </a>

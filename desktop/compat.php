@@ -36,6 +36,8 @@ if (! class_exists('finfo', false)) {
                 str_starts_with($string, "\xFF\xD8\xFF") => 'image/jpeg',
                 str_starts_with($string, "\x89PNG\r\n\x1A\n") => 'image/png',
                 str_starts_with($string, 'GIF8') => 'image/gif',
+                str_starts_with($string, 'RIFF') && substr($string, 8, 4) === 'WEBP' => 'image/webp',
+                in_array(substr($string, 4, 8), ['ftypheic', 'ftypheix', 'ftypmif1', 'ftypmsf1'], true) => 'image/heic', // iPhone photos
                 str_starts_with($string, "PK\x03\x04") => 'application/zip',
                 str_starts_with($string, "\xD0\xCF\x11\xE0") => 'application/vnd.ms-excel',
                 ! str_contains($string, "\0") => 'text/plain',

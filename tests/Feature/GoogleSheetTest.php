@@ -36,9 +36,9 @@ it('connects, then sends old and new sales and stock', function () {
     $this->artisan('sheet:sync')->assertSuccessful();
 
     $tabs = ($this->tabs)();
-    expect($tabs->keys()->all())->toBe(['Daily totals', 'Sales', 'Items sold', 'Stock changes', 'Stock now'])
-        ->and($tabs['Daily totals']['rows'][0])->toEqual([now()->toDateString(), 1, 2320, 2320, 0, 0, 0, 320, 800])
-        ->and($tabs['Sales']['rows'][0][3])->toBe('2 x =Gin')
+    expect($tabs->keys()->all())->toBe(['Till totals', 'Till sales', 'Till items', 'Daily sheets', 'Stock changes', 'Stock now'])
+        ->and($tabs['Till totals']['rows'][0])->toEqual([now()->toDateString(), 1, 2320, 2320, 0, 0, 0, 320, 800])
+        ->and($tabs['Till sales']['rows'][0][3])->toBe('2 x =Gin')
         ->and($tabs['Stock now']['rows'][0][4])->toBe(8)
         ->and(DB::table('sheet_changes')->count())->toBe(0);
     foreach ($tabs as $tab) {
@@ -53,7 +53,7 @@ it('connects, then sends old and new sales and stock', function () {
     Http::assertSentCount($sent);
     $this->post('/sales/'.Sale::sole()->id.'/void');
     $this->artisan('sheet:sync')->assertSuccessful();
-    expect(($this->tabs)()['Sales']['rows'][0][9])->toBe('Cancelled')->and(($this->tabs)()['Daily totals']['rows'][0][2])->toEqual(0);
+    expect(($this->tabs)()['Till sales']['rows'][0][9])->toBe('Cancelled')->and(($this->tabs)()['Till totals']['rows'][0][2])->toEqual(0);
 });
 
 it('keeps selling and keeps every sale when the internet is off', function () {

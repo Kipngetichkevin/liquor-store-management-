@@ -16,6 +16,8 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\GoogleSheetController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SetupController;
+use App\Http\Controllers\DailySheetController;
+use App\Http\Controllers\CreditController;
 
 /*
 |--------------------------------------------------------------------------
@@ -150,6 +152,28 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/products', [ReportController::class, 'products'])->name('products');
         Route::get('/profit', [ReportController::class, 'profit'])->name('profit');
     });
+
+    // Daily stock sheet and cash-up
+    Route::prefix('daily-sheets')->name('daily-sheets.')->group(function () {
+        Route::get('/', [DailySheetController::class, 'index'])->name('index');
+        Route::post('/', [DailySheetController::class, 'store'])->name('store');
+        Route::get('/{dailySheet}', [DailySheetController::class, 'show'])->name('show');
+        Route::post('/{dailySheet}/counts', [DailySheetController::class, 'updateCounts'])->name('counts');
+        Route::post('/{dailySheet}/cash-up', [DailySheetController::class, 'updateCashUp'])->name('cashup');
+        Route::post('/{dailySheet}/expenses', [DailySheetController::class, 'addExpense'])->name('expenses.store');
+        Route::delete('/{dailySheet}/expenses/{expense}', [DailySheetController::class, 'deleteExpense'])->name('expenses.destroy');
+        Route::post('/{dailySheet}/credit', [DailySheetController::class, 'addCredit'])->name('credit.store');
+        Route::delete('/{dailySheet}/credit/{credit}', [DailySheetController::class, 'deleteCredit'])->name('credit.destroy');
+        Route::post('/{dailySheet}/receipts', [DailySheetController::class, 'addReceipt'])->name('receipts.store');
+        Route::get('/{dailySheet}/receipts/{receipt}', [DailySheetController::class, 'showReceipt'])->name('receipts.show');
+        Route::delete('/{dailySheet}/receipts/{receipt}', [DailySheetController::class, 'deleteReceipt'])->name('receipts.destroy');
+        Route::post('/{dailySheet}/close', [DailySheetController::class, 'close'])->name('close');
+        Route::post('/{dailySheet}/reopen', [DailySheetController::class, 'reopen'])->name('reopen');
+    });
+
+    // Customer debts
+    Route::get('/credit', [CreditController::class, 'index'])->name('credit.index');
+    Route::get('/credit/{customer}', [CreditController::class, 'show'])->name('credit.show');
 });
 
 // ========== M-PESA ROUTES ==========

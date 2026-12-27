@@ -77,7 +77,7 @@
                     <div class="border-t border-gray-200 dark:border-gray-600 my-2"></div>
                     <div class="flex justify-between text-lg font-bold">
                         <span class="text-gray-800 dark:text-white">Total:</span>
-                        <span class="text-blue-600 dark:text-blue-400">KSh {{ number_format($sale->total_amount, 2) }}</span>
+                        <span class="text-brand-600 dark:text-brand-400">KSh {{ number_format($sale->total_amount, 2) }}</span>
                     </div>
                     <div class="border-t border-gray-200 dark:border-gray-600 my-2"></div>
                     <div class="flex justify-between">
@@ -108,7 +108,7 @@
                 <a href="{{ route('sales.index') }}" class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition shadow-sm">
                     <i class="fas fa-arrow-left mr-2"></i> Back
                 </a>
-                <a href="{{ route('sales.print', $sale) }}" target="_blank" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                <a href="{{ route('sales.print', $sale) }}" target="_blank" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                     <i class="fas fa-print mr-2"></i> Print Receipt
                 </a>
                 @if($sale->status !== 'cancelled')

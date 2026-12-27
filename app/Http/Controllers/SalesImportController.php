@@ -13,6 +13,8 @@ class SalesImportController extends Controller
      */
     public function showForm()
     {
+        abort_unless(in_array(auth()->user()->role, ['admin', 'manager'], true), 403, 'Only the manager can import sales.');
+
         $breadcrumbs = [
             ['title' => 'Dashboard', 'url' => route('dashboard')],
             ['title' => 'Import Sales Data', 'url' => route('sales.import.form')],
@@ -26,6 +28,8 @@ class SalesImportController extends Controller
      */
     public function uploadStock(Request $request)
     {
+        abort_unless(in_array(auth()->user()->role, ['admin', 'manager'], true), 403, 'Only the manager can import sales.');
+
         $request->validate([
             'stock_files' => 'required|array|min:1',
             'stock_files.*' => 'required|file|mimes:xlsx,xls'
@@ -65,6 +69,8 @@ class SalesImportController extends Controller
      */
     public function uploadCost(Request $request)
     {
+        abort_unless(in_array(auth()->user()->role, ['admin', 'manager'], true), 403, 'Only the manager can import sales.');
+
         $request->validate([
             'cost_files' => 'required|array|min:1',
             'cost_files.*' => 'required|file|mimes:csv,txt'
@@ -368,6 +374,8 @@ class SalesImportController extends Controller
      */
     public function analyze(Request $request)
     {
+        abort_unless(in_array(auth()->user()->role, ['admin', 'manager'], true), 403, 'Only the manager can import sales.');
+
         $stockData = session('stock_data');
         $costData = session('cost_data');
 

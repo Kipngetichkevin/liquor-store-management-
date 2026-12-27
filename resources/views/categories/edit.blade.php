@@ -11,7 +11,7 @@
         <div class="flex justify-between items-center mb-6">
             <h1 class="text-2xl font-bold">Edit Category</h1>
             <div class="flex space-x-2">
-                <a href="{{ route('categories.show', $category->id) }}" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                <a href="{{ route('categories.show', $category->id) }}" class="bg-brand-500 text-white px-4 py-2 rounded hover:bg-brand-600">
                     View
                 </a>
                 <a href="{{ route('categories.index') }}" class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
@@ -47,7 +47,7 @@
                            id="name" 
                            name="name" 
                            value="{{ old('name', $category->name) }}"
-                           class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                           class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-brand-500"
                            placeholder="e.g., Whiskey, Vodka, Wine"
                            required>
                     @error('name')
@@ -70,7 +70,7 @@
                     <textarea id="description" 
                               name="description" 
                               rows="3"
-                              class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+                              class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-brand-500"
                               placeholder="Optional description">{{ old('description', $category->description) }}</textarea>
                     @error('description')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -84,7 +84,7 @@
                                name="is_active" 
                                value="1"
                                {{ old('is_active', $category->is_active) ? 'checked' : '' }}
-                               class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                               class="rounded border-gray-300 text-brand-600 shadow-sm focus:border-brand-300 focus:ring focus:ring-brand-200 focus:ring-opacity-50">
                         <span class="ml-2 text-gray-700">Category is Active</span>
                     </label>
                     <p class="text-gray-500 text-sm mt-1">Inactive categories won't appear in product selection.</p>
@@ -102,7 +102,7 @@
                             Cancel
                         </a>
                         <button type="submit" 
-                                class="bg-blue-500 text-white px-6 py-2 rounded hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                                class="bg-brand-500 text-white px-6 py-2 rounded hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
                             Update Category
                         </button>
                     </div>

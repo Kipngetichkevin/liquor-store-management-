@@ -9,7 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('suppliers', function (Blueprint $table) {
-            $table->string('supplier_type')->default('wholesale')->after('tax_number');
+            if (!Schema::hasColumn('suppliers', 'supplier_type')) {
+                $table->string('supplier_type')->default('wholesale')->after('tax_number');
+            }
         });
     }
 

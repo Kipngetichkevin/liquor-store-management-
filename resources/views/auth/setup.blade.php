@@ -31,11 +31,11 @@
                         <label for="{{ $name }}" class="block text-sm font-medium text-gray-700 mb-1">{{ $text }}</label>
                         <input type="{{ $type }}" id="{{ $name }}" name="{{ $name }}" autocomplete="{{ $fill }}"
                                value="{{ $type === 'password' ? '' : old($name, $value) }}" @required($name !== 'till')
-                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600">
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-600">
                     </div>
                 @endforeach
                 <p class="text-sm text-gray-600">Write the password down and keep it safe. It can't be sent to you by email if you forget it.</p>
-                <button type="submit" class="w-full bg-purple-800 hover:bg-purple-900 text-white font-medium py-2.5 rounded-lg transition">Open my shop</button>
+                <button type="submit" class="w-full bg-brand-800 hover:bg-brand-900 text-white font-medium py-2.5 rounded-lg transition">Open my shop</button>
             </form>
         </div>
     </div>

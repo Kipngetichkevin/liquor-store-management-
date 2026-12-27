@@ -13,15 +13,15 @@
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Start Date</label>
                 <input type="date" name="start_date" value="{{ $startDate }}" 
-                       class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                       class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
             </div>
             <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">End Date</label>
                 <input type="date" name="end_date" value="{{ $endDate }}" 
-                       class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                       class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
             </div>
             <div class="flex items-end space-x-2">
-                <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                <button type="submit" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                     <i class="fas fa-search mr-2"></i> Generate
                 </button>
                 <a href="{{ route('sales.weekly.export-csv') }}?start_date={{ $startDate }}&end_date={{ $endDate }}" 
@@ -43,7 +43,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
             <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Total Revenue</p>
-            <p class="text-3xl font-bold text-blue-600 dark:text-blue-400">KSh {{ number_format($totalRevenue, 2) }}</p>
+            <p class="text-3xl font-bold text-brand-600 dark:text-brand-400">KSh {{ number_format($totalRevenue, 2) }}</p>
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
             <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Total Profit</p>

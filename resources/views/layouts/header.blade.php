@@ -1,102 +1,61 @@
 <!-- Header -->
-<nav class="app-bar fixed top-0 right-0 left-0 z-50 px-4 py-3">
-    <div class="flex items-center justify-between">
-        <!-- Left: Sidebar toggle button (visible on all screens) + brand -->
-        <div class="flex items-center">
-            <button type="button" 
-                    class="app-bar-btn p-2 rounded-lg"
-                    onclick="toggleSidebar()">
-                <i class="fas fa-bars text-xl"></i>
-            </button>
-            <a href="{{ route('dashboard') }}" class="flex items-center ml-2">
-                <div class="brand-mark w-8 h-8 rounded-lg flex items-center justify-center mr-3">
-                    <i class="fas fa-wine-bottle text-sm"></i>
-                </div>
-                <span class="app-brand text-xl font-bold hidden md:inline">LiquorMS</span>
-            </a>
-        </div>
+<nav class="fixed top-0 right-0 left-0 z-50 h-16 px-4 flex items-center justify-between bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+    <div class="flex items-center gap-2">
+        <button type="button" class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800" onclick="toggleSidebar()" aria-label="Menu">
+            <i class="fas fa-bars text-lg"></i>
+        </button>
+        <a href="{{ auth()->user()->role === 'cashier' ? route('daily-sheets.index') : route('dashboard') }}" class="flex items-center gap-2">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-900 flex items-center justify-center shadow">
+                <i class="fas fa-champagne-glasses text-gold-400"></i>
+            </span>
+            <span class="leading-tight">
+                <span class="block text-lg font-extrabold tracking-tight text-gray-900 dark:text-white">{{ App\Models\Setting::shop() }}</span>
+                <span class="block text-[11px] text-gray-500 dark:text-gray-400 -mt-0.5">Wines &amp; Spirits</span>
+            </span>
+        </a>
+    </div>
 
-        <!-- Center: Search bar (desktop only) -->
-        <div class="hidden md:flex items-center flex-1 max-w-xl mx-4">
-            <div class="relative w-full">
-                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                    <i class="fas fa-search text-gray-400"></i>
-                </div>
-                <input type="search" id="search" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white" placeholder="Search products, categories...">
-            </div>
-        </div>
-
-        <!-- Right: User menu and notifications -->
-        <div class="flex items-center space-x-3">
-            <!-- Search button (mobile only) -->
-            <button type="button" class="md:hidden app-bar-btn p-2 rounded-lg">
-                <i class="fas fa-search"></i>
+    <div class="flex items-center gap-2">
+        <span class="hidden sm:inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mr-2">
+            <i class="far fa-calendar"></i>{{ now()->format('D, d M Y') }}
+        </span>
+        <button type="button" onclick="toggleDarkMode()" class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800" aria-label="Dark mode">
+            <span class="dark:hidden"><i class="fas fa-moon"></i></span><span class="hidden dark:inline"><i class="fas fa-sun"></i></span>
+        </button>
+        <div class="relative">
+            <button type="button" onclick="toggleUserMenu()" id="user-menu-button" class="flex items-center gap-2 rounded-full pl-1 pr-3 py-1 bg-gray-100 dark:bg-gray-800">
+                <span class="w-8 h-8 rounded-full bg-brand-700 text-white font-semibold flex items-center justify-center">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
+                <span class="hidden md:block text-sm font-medium text-gray-800 dark:text-gray-100">{{ auth()->user()->name }}</span>
+                <i class="fas fa-chevron-down text-xs text-gray-500"></i>
             </button>
-            <!-- Notifications -->
-            <div class="relative">
-                <button type="button" class="app-bar-btn p-2 rounded-lg" onclick="toggleNotifications()">
-                    <i class="fas fa-bell"></i>
-                    <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">0</span>
-                </button>
-            </div>
-            <!-- User dropdown -->
-            <div class="relative">
-                <button type="button" class="flex items-center space-x-3 text-sm bg-gray-100 dark:bg-gray-700 rounded-full p-1" onclick="toggleUserMenu()">
-                    <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-semibold">{{ substr(Auth::user()->name ?? 'A', 0, 1) }}</div>
-                    <div class="hidden md:block text-left">
-                        <div class="font-medium text-gray-900 dark:text-white">{{ Auth::user()->name ?? 'Admin User' }}</div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400">{{ Auth::user()->role ?? 'Administrator' }}</div>
-                    </div>
-                    <i class="fas fa-chevron-down text-gray-500 dark:text-gray-400 hidden md:block"></i>
-                </button>
-                <div id="user-menu" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-1 z-50">
-                    <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-                        <p class="text-sm font-medium text-gray-900 dark:text-white">{{ Auth::user()->name ?? 'Admin User' }}</p>
-                        <p class="text-xs text-gray-500 dark:text-gray-400 truncate">{{ Auth::user()->email ?? 'admin@liquorms.test' }}</p>
-                    </div>
-                    <a href="{{ route('users.profile') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700">
-                        <i class="fas fa-user mr-2"></i> My Profile
-                    </a>
-                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700">
-                        <i class="fas fa-cog mr-2"></i> Settings
-                    </a>
-                    <div class="border-t border-gray-200 dark:border-gray-700 my-1"></div>
-                    <form method="POST" action="{{ route('logout') }}" class="block">
-                        @csrf
-                        <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:text-red-400 dark:hover:bg-gray-700">
-                            <i class="fas fa-sign-out-alt mr-2"></i> Sign Out
-                        </button>
-                    </form>
+            <div id="user-menu" class="hidden absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-xl shadow-lg ring-1 ring-black/5 py-1 z-50">
+                <div class="px-4 py-3 border-b border-gray-100 dark:border-gray-700">
+                    <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ auth()->user()->name }}</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 truncate">{{ auth()->user()->email }}</p>
                 </div>
+                <a href="{{ route('users.profile') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700">
+                    <i class="fas fa-user mr-2 w-4"></i>My profile &amp; password
+                </a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-50 dark:text-red-400 dark:hover:bg-gray-700">
+                        <i class="fas fa-right-from-bracket mr-2 w-4"></i>Sign out
+                    </button>
+                </form>
             </div>
         </div>
     </div>
 </nav>
 
 <script>
-    // Toggle user menu
     function toggleUserMenu() {
+        document.getElementById('user-menu').classList.toggle('hidden');
+    }
+    document.addEventListener('click', function (event) {
         const menu = document.getElementById('user-menu');
-        menu.classList.toggle('hidden');
-    }
-    
-    // Toggle notifications
-    function toggleNotifications() {
-        const notif = document.getElementById('notifications-dropdown');
-        if (notif) notif.classList.toggle('hidden');
-    }
-    
-    // Close dropdowns when clicking outside
-    document.addEventListener('click', function(event) {
-        const userMenu = document.getElementById('user-menu');
-        const userBtn = document.querySelector('button[onclick="toggleUserMenu()"]');
-        if (userMenu && userBtn && !userMenu.contains(event.target) && !userBtn.contains(event.target)) {
-            userMenu.classList.add('hidden');
+        const btn = document.getElementById('user-menu-button');
+        if (menu && btn && !menu.contains(event.target) && !btn.contains(event.target)) {
+            menu.classList.add('hidden');
         }
-    });
-    
-    // Search functionality
-    document.getElementById('search')?.addEventListener('keyup', function(e) {
-        if (e.key === 'Enter') console.log('Searching for:', this.value);
     });
 </script>

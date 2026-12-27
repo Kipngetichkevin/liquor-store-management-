@@ -8,7 +8,7 @@
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Product Sales Report</h1>
         <div class="flex items-center text-sm text-gray-600 dark:text-gray-400 mt-1">
-            <a href="{{ route('dashboard') }}" class="hover:text-blue-600 dark:hover:text-blue-400">Dashboard</a>
+            <a href="{{ route('dashboard') }}" class="hover:text-brand-600 dark:hover:text-brand-400">Dashboard</a>
             <span class="mx-2">/</span>
             <span>Product Sales</span>
         </div>
@@ -17,21 +17,21 @@
     <!-- Filter Card -->
     <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6 mb-6">
         <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4 flex items-center">
-            <i class="fas fa-filter mr-2 text-blue-600"></i> Filter by Date Range
+            <i class="fas fa-filter mr-2 text-brand-600"></i> Filter by Date Range
         </h3>
         <form method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
                 <label for="start" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">From</label>
                 <input type="date" name="start" id="start" value="{{ $start }}"
-                       class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                       class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
             </div>
             <div>
                 <label for="end" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">To</label>
                 <input type="date" name="end" id="end" value="{{ $end }}"
-                       class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                       class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
             </div>
             <div class="md:col-span-2 flex items-end">
-                <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                <button type="submit" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                     <i class="fas fa-search mr-2"></i> Apply Filter
                 </button>
             </div>

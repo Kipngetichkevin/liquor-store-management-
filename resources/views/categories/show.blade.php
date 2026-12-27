@@ -20,7 +20,7 @@
             </div>
             <div class="flex space-x-2">
                 <a href="{{ route('categories.edit', $category->id) }}" 
-                   class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                   class="bg-brand-500 text-white px-4 py-2 rounded hover:bg-brand-600">
                     Edit Category
                 </a>
                 <a href="{{ route('categories.index') }}" 

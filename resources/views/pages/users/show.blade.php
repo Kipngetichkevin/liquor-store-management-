@@ -18,7 +18,7 @@
                         {!! $user->role_badge !!}
                         {!! $user->status_badge !!}
                         @if(auth()->id() === $user->id)
-                            <span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full">You</span>
+                            <span class="px-2 py-1 text-xs font-medium bg-brand-100 text-brand-800 rounded-full">You</span>
                         @endif
                     </div>
                     <p class="text-gray-600 dark:text-gray-400">Employee ID: <span class="font-mono">{{ $user->employee_id ?? 'N/A' }}</span></p>
@@ -32,9 +32,9 @@
 
             <!-- Quick Stats -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-4 text-center">
-                    <p class="text-sm text-blue-600 dark:text-blue-400">Last Login</p>
-                    <p class="text-xl font-bold text-blue-700 dark:text-blue-300">{{ $user->last_login_at ? $user->last_login_at->format('d M Y H:i') : 'Never' }}</p>
+                <div class="bg-brand-50 dark:bg-brand-900/20 rounded-lg p-4 text-center">
+                    <p class="text-sm text-brand-600 dark:text-brand-400">Last Login</p>
+                    <p class="text-xl font-bold text-brand-700 dark:text-brand-300">{{ $user->last_login_at ? $user->last_login_at->format('d M Y H:i') : 'Never' }}</p>
                 </div>
                 <div class="bg-purple-50 dark:bg-purple-900/20 rounded-lg p-4 text-center">
                     <p class="text-sm text-purple-600 dark:text-purple-400">Member Since</p>
@@ -113,7 +113,7 @@
             <div class="mt-6">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Recent Activity</h3>
-                    <a href="{{ route('users.activity', $user) }}" class="text-blue-600 hover:text-blue-900 text-sm">
+                    <a href="{{ route('users.activity', $user) }}" class="text-brand-600 hover:text-brand-900 text-sm">
                         View All <i class="fas fa-arrow-right ml-1"></i>
                     </a>
                 </div>

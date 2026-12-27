@@ -15,7 +15,7 @@
             <div>
                 <label for="group" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Group by</label>
                 <select name="group" id="group"
-                        class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                        class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                     <option value="day" {{ $group == 'day' ? 'selected' : '' }}>Day</option>
                     <option value="week" {{ $group == 'week' ? 'selected' : '' }}>Week</option>
                     <option value="month" {{ $group == 'month' ? 'selected' : '' }}>Month</option>
@@ -24,15 +24,15 @@
             <div>
                 <label for="start" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">From</label>
                 <input type="date" name="start" id="start" value="{{ $start }}"
-                       class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                       class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
             </div>
             <div>
                 <label for="end" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">To</label>
                 <input type="date" name="end" id="end" value="{{ $end }}"
-                       class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                       class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
             </div>
             <div class="flex items-end">
-                <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                <button type="submit" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                     <i class="fas fa-check mr-2"></i> Apply
                 </button>
             </div>

@@ -20,7 +20,7 @@ class SettingController extends Controller
         if ($check !== true) return $check;
 
         return view('pages.settings.edit', [
-            'shopName' => Setting::read('shop_name', 'Liquor Store'),
+            'shopName' => Setting::shop(),
             'till' => MpesaService::till(),
             'storeNumber' => Setting::read('mpesa_store_number'),
             'mode' => Setting::read('mpesa_mode', 'live'),

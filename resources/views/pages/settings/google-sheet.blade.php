@@ -26,7 +26,7 @@
                     <button class="{{ $button }} bg-green-700 hover:bg-green-800">Send now</button></form>
                 <form method="POST" action="{{ route('settings.sheet.send') }}">@csrf
                     <input type="hidden" name="everything" value="1">
-                    <button class="{{ $button }} bg-purple-800 hover:bg-purple-900">Send everything again</button></form>
+                    <button class="{{ $button }} bg-brand-800 hover:bg-brand-900">Send everything again</button></form>
                 <form method="POST" action="{{ route('settings.sheet.disconnect') }}" onsubmit="return confirm('Stop sending to this Google Sheet?')">@csrf
                     <button class="{{ $button }} bg-gray-600 hover:bg-gray-700">Disconnect</button></form>
             </div>
@@ -40,7 +40,7 @@
         <section class="{{ $card }}">
             <h2 class="text-lg font-semibold mb-3">1. Copy this code</h2>
             <textarea id="script" readonly rows="6" class="w-full p-3 rounded-lg border border-gray-300 bg-gray-50 text-gray-900 text-xs font-mono">{{ $script }}</textarea>
-            <button type="button" id="copy" class="{{ $button }} bg-purple-800 hover:bg-purple-900 mt-2">Copy the code</button>
+            <button type="button" id="copy" class="{{ $button }} bg-brand-800 hover:bg-brand-900 mt-2">Copy the code</button>
             <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">It has your shop's secret word in it, so don't send it to anyone.</p>
         </section>
 

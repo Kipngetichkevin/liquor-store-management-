@@ -10,7 +10,7 @@
 
             <!-- Logo/Brand -->
             <a href="{{ route('dashboard') }}" class="flex items-center ml-2 md:ml-0">
-                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                <div class="w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center mr-3">
                     <i class="fas fa-wine-bottle text-white text-sm"></i>
                 </div>
                 <span class="text-xl font-bold text-gray-800 dark:text-white hidden md:inline">LiquorMS</span>
@@ -23,7 +23,7 @@
                 <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                     <i class="fas fa-search text-gray-400"></i>
                 </div>
-                <input type="search" id="search" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search products, categories..." />
+                <input type="search" id="search" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full pl-10 p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-brand-500 dark:focus:border-brand-500" placeholder="Search products, categories..." />
             </div>
         </div>
 
@@ -47,7 +47,7 @@
             <!-- User dropdown -->
             <div class="relative">
                 <button type="button" class="flex items-center space-x-3 text-sm bg-gray-100 dark:bg-gray-700 rounded-full p-1" onclick="toggleUserMenu()">
-                    <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white font-semibold">
+                    <div class="w-8 h-8 rounded-full bg-brand-600 flex items-center justify-center text-white font-semibold">
                         A
                     </div>
                     <div class="hidden md:block text-left">

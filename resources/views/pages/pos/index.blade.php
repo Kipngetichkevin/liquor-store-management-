@@ -15,7 +15,7 @@
                     <i class="fas fa-search text-gray-400"></i>
                 </div>
                 <input type="text" id="product-search" placeholder="Search products by name, SKU, or barcode..." 
-                       class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 transition-all"
+                       class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500 transition-all"
                        autofocus>
             </div>
 
@@ -46,14 +46,14 @@
                                     <p class="text-sm text-gray-500 dark:text-gray-400">{{ $product->category->name ?? ($product->sku ?? 'No SKU') }}</p>
                                 </div>
                             </div>
-                            <span class="ml-2 whitespace-nowrap text-lg font-bold text-blue-600 dark:text-blue-400">KSh {{ number_format($product->price, fmod($product->price, 1) ? 2 : 0) }}</span>
+                            <span class="ml-2 whitespace-nowrap text-lg font-bold text-brand-600 dark:text-brand-400">KSh {{ number_format($product->price, fmod($product->price, 1) ? 2 : 0) }}</span>
                         </div>
                         <div class="mt-2 flex justify-between items-center">
                             <span class="text-sm {{ $product->stock_quantity <= 0 ? 'text-red-600 dark:text-red-400' : 'text-gray-600 dark:text-gray-400' }}">
                                 Stock: {{ $product->stock_quantity }}
                             </span>
                             @if($product->stock_quantity > 0)
-                                <button class="add-to-cart-btn bg-blue-600 hover:bg-blue-700 text-white text-sm px-3 py-1 rounded-lg transition"
+                                <button class="add-to-cart-btn bg-brand-600 hover:bg-brand-700 text-white text-sm px-3 py-1 rounded-lg transition"
                                         data-id="{{ $product->id }}"
                                         data-name="{{ $product->name }}"
                                         data-price="{{ $product->price }}">
@@ -71,7 +71,7 @@
             <div id="no-results" class="text-center py-12 hidden">
                 <i class="fas fa-search text-6xl text-gray-300 dark:text-gray-600 mb-4"></i>
                 <p class="text-gray-500 dark:text-gray-400 text-lg">No products found matching your search</p>
-                <button id="clear-search-btn" class="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                <button id="clear-search-btn" class="mt-4 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                     Show All Products
                 </button>
             </div>
@@ -94,7 +94,7 @@
                             <p class="font-bold text-gray-800 dark:text-white item-subtotal">KSh {{ number_format($item['subtotal'], 2) }}</p>
                             <div class="flex items-center justify-end space-x-2 mt-1">
                                 <input type="number" 
-                                       class="cart-quantity-input w-16 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                       class="cart-quantity-input w-16 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
                                        value="{{ $item['quantity'] }}"
                                        min="1"
                                        data-id="{{ $item['id'] }}"
@@ -131,7 +131,7 @@
                 @endif
                 <div class="flex justify-between items-center text-lg font-bold">
                     <span class="text-gray-800 dark:text-white">Total</span>
-                    <span id="cart-total" class="text-blue-600 dark:text-blue-400">
+                    <span id="cart-total" class="text-brand-600 dark:text-brand-400">
                         KSh {{ number_format($totals['total'], 2) }}
                     </span>
                 </div>
@@ -141,7 +141,7 @@
                 @csrf
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Payment Method</label>
-                    <select name="payment_method" id="payment_method" class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500" required>
+                    <select name="payment_method" id="payment_method" class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500" required>
                         @foreach(['cash' => 'Cash', 'mobile_money' => 'M-Pesa', 'card' => 'Card', 'credit' => 'Credit'] as $value => $label)
                             <option value="{{ $value }}" @selected(old('payment_method', $openPayment ? 'mobile_money' : 'cash') === $value)>{{ $label }}</option>
                         @endforeach
@@ -174,15 +174,24 @@
                     <p class="text-xs mt-1">Check that the message reached the shop's phone too. A typed code is not checked with Safaricom.</p>
                     <input type="hidden" name="mpesa_payment_id" id="mpesa_payment_id">
                 </div>
+                <div id="credit-panel" class="mb-4 rounded-lg p-4 bg-orange-50 text-orange-900 border border-orange-200 space-y-2 hidden">
+                    <p class="text-sm font-medium">Who is taking this on credit?</p>
+                    <select name="credit_customer_id" id="credit_customer_id" class="w-full rounded-lg border border-gray-300 text-gray-900">
+                        <option value="">Choose a customer</option>
+                        @foreach($customers as $customer)<option value="{{ $customer->id }}" @selected(old('credit_customer_id') == $customer->id)>{{ $customer->name }}{{ $customer->phone ? ' ('.$customer->phone.')' : '' }}</option>@endforeach
+                    </select>
+                    <input name="credit_customer_name" id="credit_customer_name" value="{{ old('credit_customer_name') }}" maxlength="255" placeholder="Or type a new customer's name" class="w-full rounded-lg border border-gray-300 text-gray-900">
+                    <p class="text-xs">The amount goes to Customer Debts.</p>
+                </div>
                 <div class="mb-4" id="amount-box">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Amount Paid</label>
                     <input type="number" step="0.01" min="0" name="amount_paid" id="amount_paid" value="{{ old('amount_paid') }}"
-                           class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                           class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500"
                            required>
                 </div>
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Notes</label>
-                    <textarea name="notes" rows="1" class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
+                    <textarea name="notes" rows="1" class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500"></textarea>
                 </div>
 
                 <div class="flex space-x-2">
@@ -202,8 +211,8 @@
 <div id="quantity-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden items-center justify-center z-50 transition-all duration-300">
     <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 p-8 max-w-md w-full mx-4 transform transition-all duration-300 scale-95 opacity-0" id="modal-content">
         <div class="text-center mb-6">
-            <div class="w-20 h-20 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                <i class="fas fa-shopping-cart text-3xl text-blue-600 dark:text-blue-400"></i>
+            <div class="w-20 h-20 bg-brand-100 dark:bg-brand-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-shopping-cart text-3xl text-brand-600 dark:text-brand-400"></i>
             </div>
             <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-2" id="modal-product-name">Product Name</h3>
             <p class="text-gray-600 dark:text-gray-400" id="modal-product-price">KSh 0.00</p>
@@ -216,7 +225,7 @@
                     <i class="fas fa-minus"></i>
                 </button>
                 <input type="number" id="modal-quantity" value="" placeholder="0" min="0" 
-                       class="w-24 h-12 text-center text-xl font-bold border-2 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:border-blue-500 focus:ring-blue-500"
+                       class="w-24 h-12 text-center text-xl font-bold border-2 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:border-brand-500 focus:ring-brand-500"
                        style="text-align: center;">
                 <button type="button" id="modal-qty-up" class="w-12 h-12 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 flex items-center justify-center text-2xl font-bold text-gray-700 dark:text-gray-300 transition">
                     <i class="fas fa-plus"></i>
@@ -230,7 +239,7 @@
             <button type="button" id="modal-cancel" class="px-6 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition shadow-sm">
                 Cancel
             </button>
-            <button type="button" id="modal-confirm" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow flex items-center">
+            <button type="button" id="modal-confirm" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow flex items-center">
                 <i class="fas fa-check mr-2"></i> Add to Cart
             </button>
         </div>
@@ -568,8 +577,10 @@
     function showPaymentFields() {
         const mpesa = paymentMethod.value === 'mobile_money';
         document.getElementById('mpesa-panel').classList.toggle('hidden', !mpesa);
-        document.getElementById('amount-box').classList.toggle('hidden', mpesa);
-        amountPaidInput.required = !mpesa;
+        const credit = paymentMethod.value === 'credit';
+        document.getElementById('credit-panel').classList.toggle('hidden', !credit);
+        document.getElementById('amount-box').classList.toggle('hidden', mpesa || credit);
+        amountPaidInput.required = !mpesa && !credit;
     }
     paymentMethod.addEventListener('change', function() {
         showPaymentFields();
@@ -649,6 +660,13 @@
                 e.preventDefault();
                 mpesaStatus.textContent = 'Type the M-Pesa code before you complete the sale.';
                 mpesaCode.focus();
+            }
+            return;
+        }
+        if (paymentMethod.value === 'credit') {
+            if (!document.getElementById('credit_customer_id').value && !document.getElementById('credit_customer_name').value.trim()) {
+                e.preventDefault();
+                alert('Choose the customer, or type a new name.');
             }
             return;
         }

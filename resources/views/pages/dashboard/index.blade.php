@@ -14,7 +14,7 @@
             </div>
             <div class="flex items-center space-x-2">
                 <span class="text-sm text-gray-500 dark:text-gray-400">Last updated: {{ now()->format('g:i A') }}</span>
-                <button onclick="refreshDashboard()" class="p-2 text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <button onclick="refreshDashboard()" class="p-2 text-gray-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
                     <i class="fas fa-sync-alt"></i>
                 </button>
             </div>
@@ -35,11 +35,11 @@
                     </p>
                 </div>
                 <div class="kpi-icon p-4 rounded-xl">
-                    <i class="fas fa-wine-bottle text-blue-600 dark:text-blue-400 text-2xl"></i>
+                    <i class="fas fa-wine-bottle text-brand-600 dark:text-brand-400 text-2xl"></i>
                 </div>
             </div>
             <div class="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
-                <a href="{{ route('products.index') }}" class="text-blue-600 dark:text-blue-400 text-sm font-medium hover:underline flex items-center">
+                <a href="{{ route('products.index') }}" class="text-brand-600 dark:text-brand-400 text-sm font-medium hover:underline flex items-center">
                     View All Products
                     <i class="fas fa-arrow-right ml-2 text-xs"></i>
                 </a>
@@ -118,7 +118,7 @@
             <div class="flex justify-between items-center mb-6">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Products by Category</h3>
                 <div class="flex space-x-2">
-                    <button class="px-3 py-1 text-sm bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400 rounded-lg" onclick="changeChartType('pie')">
+                    <button class="px-3 py-1 text-sm bg-brand-100 dark:bg-brand-900 text-brand-600 dark:text-brand-400 rounded-lg" onclick="changeChartType('pie')">
                         Pie
                     </button>
                     <button class="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-lg" onclick="changeChartType('bar')">
@@ -184,8 +184,8 @@
                 @forelse($topProducts as $item)
                 <div class="flex items-center justify-between p-3 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
                     <div class="flex items-center">
-                        <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900 flex items-center justify-center mr-3">
-                            <i class="fas fa-wine-bottle text-blue-600 dark:text-blue-400"></i>
+                        <div class="w-10 h-10 rounded-lg bg-brand-100 dark:bg-brand-900 flex items-center justify-center mr-3">
+                            <i class="fas fa-wine-bottle text-brand-600 dark:text-brand-400"></i>
                         </div>
                         <div>
                             <p class="font-medium text-gray-800 dark:text-white">{{ $item->product->name ?? 'Unknown' }}</p>
@@ -345,7 +345,7 @@
         const buttons = document.querySelector('#categoryChart').parentElement.previousElementSibling.querySelectorAll('button');
         buttons.forEach(btn => {
             if (btn.textContent.toLowerCase() === type) {
-                btn.className = 'px-3 py-1 text-sm bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400 rounded-lg';
+                btn.className = 'px-3 py-1 text-sm bg-brand-100 dark:bg-brand-900 text-brand-600 dark:text-brand-400 rounded-lg';
             } else {
                 btn.className = 'px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-lg';
             }

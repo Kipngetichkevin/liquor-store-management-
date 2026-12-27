@@ -8,7 +8,7 @@
 @section('content')
 <div class="max-w-4xl mx-auto">
     <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
-        <div class="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+        <div class="mb-6 p-4 bg-brand-50 dark:bg-brand-900/20 rounded-lg border border-brand-200 dark:border-brand-800">
             <div class="flex justify-between items-center">
                 <div>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Supplier</p>
@@ -60,7 +60,7 @@
                                 <td class="px-6 py-4">
                                     <input type="number" name="received[{{ $item->id }}]" value="{{ $item->remaining }}" 
                                            min="0" max="{{ $item->remaining }}" 
-                                           class="w-24 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                                           class="w-24 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500"
                                            placeholder="0">
                                 </td>
                             </tr>

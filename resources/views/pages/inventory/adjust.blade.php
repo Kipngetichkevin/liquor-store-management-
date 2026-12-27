@@ -8,7 +8,7 @@
 @section('content')
 <div class="max-w-2xl mx-auto">
     <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
-        <div class="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800">
+        <div class="mb-6 p-4 bg-brand-50 dark:bg-brand-900/20 rounded-lg border border-brand-200 dark:border-brand-800">
             <div class="flex justify-between items-center">
                 <div>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Current Stock</p>
@@ -37,7 +37,7 @@
                             <i class="fas fa-plus-minus"></i>
                         </span>
                         <input type="number" name="quantity" id="quantity" value="{{ old('quantity') }}" 
-                               class="flex-1 rounded-none rounded-r-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                               class="flex-1 rounded-none rounded-r-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500"
                                placeholder="e.g., 10 or -5" required>
                     </div>
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Use positive numbers to add stock, negative to remove.</p>
@@ -50,7 +50,7 @@
                 <div>
                     <label for="type" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Type <span class="text-red-500">*</span></label>
                     <select name="type" id="type" 
-                            class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                            class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500"
                             required>
                         <option value="adjustment" {{ old('type') == 'adjustment' ? 'selected' : '' }}>Adjustment (manual)</option>
                         <option value="damage" {{ old('type') == 'damage' ? 'selected' : '' }}>Damaged</option>
@@ -66,7 +66,7 @@
                 <div>
                     <label for="reference" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Reference</label>
                     <input type="text" name="reference" id="reference" value="{{ old('reference') }}" 
-                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500"
                            placeholder="e.g., PO-001, Invoice #">
                 </div>
 
@@ -74,7 +74,7 @@
                 <div>
                     <label for="reason" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Reason</label>
                     <textarea name="reason" id="reason" rows="2" 
-                              class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                              class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500"
                               placeholder="Why are you adjusting stock?">{{ old('reason') }}</textarea>
                 </div>
             </div>
@@ -84,7 +84,7 @@
                 <a href="{{ route('inventory.index') }}" class="px-6 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 transition shadow-sm">
                     Cancel
                 </a>
-                <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                <button type="submit" class="px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                     <i class="fas fa-save mr-2"></i> Save Adjustment
                 </button>
             </div>

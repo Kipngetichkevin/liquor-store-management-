@@ -15,25 +15,25 @@
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Search Invoice</label>
                     <input type="text" name="search" value="{{ request('search') }}" 
-                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500"
                            placeholder="Invoice number...">
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Date From</label>
                     <input type="date" name="date_from" value="{{ request('date_from') }}" 
-                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Date To</label>
                     <input type="date" name="date_to" value="{{ request('date_to') }}" 
-                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                           class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                 </div>
 
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Payment Method</label>
-                    <select name="payment_method" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <select name="payment_method" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                         <option value="">All Methods</option>
                         <option value="cash" {{ request('payment_method') == 'cash' ? 'selected' : '' }}>Cash</option>
                         <option value="card" {{ request('payment_method') == 'card' ? 'selected' : '' }}>Card</option>
@@ -44,7 +44,7 @@
 
                 <div class="mb-4">
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Status</label>
-                    <select name="status" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <select name="status" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                         <option value="">All Status</option>
                         <option value="completed" {{ request('status') == 'completed' ? 'selected' : '' }}>Completed</option>
                         <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
@@ -53,7 +53,7 @@
                 </div>
 
                 <div class="flex space-x-2">
-                    <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition shadow">
+                    <button type="submit" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg transition shadow">
                         Apply Filters
                     </button>
                     <a href="{{ route('sales.index') }}" class="flex-1 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-medium py-2 px-4 rounded-lg text-center transition shadow">
@@ -67,8 +67,8 @@
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6 mt-6">
             <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">Quick Reports</h3>
             <div class="space-y-2">
-                <a href="{{ route('sales.daily') }}" class="flex items-center p-3 bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded-lg transition-colors">
-                    <i class="fas fa-calendar-day text-blue-600 dark:text-blue-400 mr-3"></i>
+                <a href="{{ route('sales.daily') }}" class="flex items-center p-3 bg-brand-50 dark:bg-brand-900/30 hover:bg-brand-100 dark:hover:bg-brand-900/50 rounded-lg transition-colors">
+                    <i class="fas fa-calendar-day text-brand-600 dark:text-brand-400 mr-3"></i>
                     <span class="font-medium text-gray-800 dark:text-white">Daily Report</span>
                 </a>
                 <a href="{{ route('sales.monthly') }}" class="flex items-center p-3 bg-green-50 dark:bg-green-900/30 hover:bg-green-100 dark:hover:bg-green-900/50 rounded-lg transition-colors">
@@ -89,8 +89,8 @@
                         <p class="text-sm text-gray-500 dark:text-gray-400">Total Sales</p>
                         <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ $totalSales }}</p>
                     </div>
-                    <div class="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
-                        <i class="fas fa-shopping-cart text-blue-600 dark:text-blue-400"></i>
+                    <div class="p-3 bg-brand-100 dark:bg-brand-900 rounded-lg">
+                        <i class="fas fa-shopping-cart text-brand-600 dark:text-brand-400"></i>
                     </div>
                 </div>
             </div>
@@ -173,7 +173,7 @@
                                     </td>
                                     <td class="px-6 py-4">
                                         <div class="flex space-x-2">
-                                            <a href="{{ route('sales.show', $sale) }}" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300" title="View">
+                                            <a href="{{ route('sales.show', $sale) }}" class="text-brand-600 hover:text-brand-900 dark:text-brand-400 dark:hover:text-brand-300" title="View">
                                                 <i class="fas fa-eye"></i>
                                             </a>
                                             <a href="{{ route('sales.print', $sale) }}" target="_blank" class="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300" title="Print">
@@ -195,7 +195,7 @@
                         <i class="fas fa-shopping-cart text-6xl text-gray-300 dark:text-gray-600 mb-4"></i>
                         <p class="text-gray-500 dark:text-gray-400 text-lg">No sales found</p>
                         <p class="text-gray-400 dark:text-gray-500 mt-2">Try adjusting your filters or make a sale in POS</p>
-                        <a href="{{ route('pos.index') }}" class="inline-flex items-center mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                        <a href="{{ route('pos.index') }}" class="inline-flex items-center mt-4 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                             <i class="fas fa-plus mr-2"></i> New Sale
                         </a>
                     </div>

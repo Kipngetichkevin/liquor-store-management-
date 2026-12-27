@@ -20,11 +20,11 @@
                         <i class="fas fa-search text-gray-400"></i>
                     </div>
                     <input type="text" id="instant-search" value="{{ request('search') }}" 
-                           class="w-full pl-10 pr-10 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 transition-all"
+                           class="w-full pl-10 pr-10 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-500 transition-all"
                            placeholder="Type to search..." 
                            autocomplete="off">
                     <div id="search-loading" class="absolute right-3 top-2 hidden">
-                        <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"></div>
+                        <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-brand-600"></div>
                     </div>
                 </div>
                 
@@ -41,7 +41,7 @@
             <!-- Category Filter -->
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Category</label>
-                <select name="category" id="category-filter" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <select name="category" id="category-filter" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                     <option value="">All Categories</option>
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}" {{ request('category') == $category->id ? 'selected' : '' }}>
@@ -54,7 +54,7 @@
             <!-- Status Filter -->
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Status</label>
-                <select name="status" id="status-filter" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <select name="status" id="status-filter" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                     <option value="">All Status</option>
                     <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
                     <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>Inactive</option>
@@ -64,7 +64,7 @@
             <!-- Stock Filter -->
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Stock Level</label>
-                <select name="stock" id="stock-filter" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <select name="stock" id="stock-filter" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                     <option value="">All</option>
                     <option value="low" {{ request('stock') == 'low' ? 'selected' : '' }}>Low Stock</option>
                     <option value="out" {{ request('stock') == 'out' ? 'selected' : '' }}>Out of Stock</option>
@@ -74,21 +74,21 @@
             <!-- Sort -->
             <div class="mb-4">
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Sort By</label>
-                <select name="sort" id="sort-filter" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <select name="sort" id="sort-filter" class="w-full rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                     <option value="created_at" {{ request('sort', 'created_at') == 'created_at' ? 'selected' : '' }}>Date Added</option>
                     <option value="name" {{ request('sort') == 'name' ? 'selected' : '' }}>Name</option>
                     <option value="price" {{ request('sort') == 'price' ? 'selected' : '' }}>Price</option>
                     <option value="stock_quantity" {{ request('sort') == 'stock_quantity' ? 'selected' : '' }}>Stock</option>
                 </select>
                 
-                <select name="direction" id="direction-filter" class="w-full mt-2 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <select name="direction" id="direction-filter" class="w-full mt-2 rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
                     <option value="desc" {{ request('direction', 'desc') == 'desc' ? 'selected' : '' }}>Descending</option>
                     <option value="asc" {{ request('direction') == 'asc' ? 'selected' : '' }}>Ascending</option>
                 </select>
             </div>
 
             <div class="flex space-x-2">
-                <button type="button" id="apply-filters" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition shadow">
+                <button type="button" id="apply-filters" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg transition shadow">
                     Apply Filters
                 </button>
                 <a href="{{ route('products.index') }}" class="flex-1 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-medium py-2 px-4 rounded-lg text-center transition shadow">
@@ -108,8 +108,8 @@
                         <p class="text-sm text-gray-500 dark:text-gray-400">Total Products</p>
                         <p class="text-2xl font-bold text-gray-800 dark:text-white">{{ $totalProducts }}</p>
                     </div>
-                    <div class="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
-                        <i class="fas fa-wine-bottle text-blue-600 dark:text-blue-400"></i>
+                    <div class="p-3 bg-brand-100 dark:bg-brand-900 rounded-lg">
+                        <i class="fas fa-wine-bottle text-brand-600 dark:text-brand-400"></i>
                     </div>
                 </div>
             </div>
@@ -142,7 +142,7 @@
             <div class="flex flex-col sm:flex-row justify-between items-center mb-6">
                 <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4 sm:mb-0">Product List</h3>
                 @if(in_array(auth()->user()->role, ['admin', 'manager', 'stock_keeper']))
-                    <a href="{{ route('products.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg inline-flex items-center shadow">
+                    <a href="{{ route('products.create') }}" class="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg inline-flex items-center shadow">
                         <i class="fas fa-plus mr-2"></i> Add Product
                     </a>
                 @endif
@@ -158,7 +158,7 @@
                 <div id="no-results" class="hidden text-center py-12">
                     <i class="fas fa-search text-6xl text-gray-300 dark:text-gray-600 mb-4"></i>
                     <p class="text-gray-500 dark:text-gray-400 text-lg">No products found matching your search</p>
-                    <button id="clear-all-search" class="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                    <button id="clear-all-search" class="mt-4 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                         Clear All Filters
                     </button>
                 </div>
@@ -227,7 +227,7 @@
                                         <td class="px-6 py-4">
                                             <div class="flex space-x-2">
                                                 <!-- View – everyone can view -->
-                                                <a href="{{ route('products.show', $product) }}" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300" title="View">
+                                                <a href="{{ route('products.show', $product) }}" class="text-brand-600 hover:text-brand-900 dark:text-brand-400 dark:hover:text-brand-300" title="View">
                                                     <i class="fas fa-eye"></i>
                                                 </a>
 
@@ -267,7 +267,7 @@
                             <h4 class="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">No products found</h4>
                             <p class="text-gray-500 dark:text-gray-400 mb-4">Get started by adding your first product.</p>
                             @if(in_array(auth()->user()->role, ['admin', 'manager', 'stock_keeper']))
-                                <a href="{{ route('products.create') }}" class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg shadow">
+                                <a href="{{ route('products.create') }}" class="inline-flex items-center bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-lg shadow">
                                     <i class="fas fa-plus mr-2"></i> Add Product
                                 </a>
                             @endif
@@ -321,9 +321,9 @@
         if (activeFilters.search) {
             hasFilters = true;
             activeSearchTags.innerHTML += `
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-brand-100 text-brand-800 dark:bg-brand-900 dark:text-brand-300">
                     Search: "${activeFilters.search}"
-                    <button onclick="clearSearchFilter()" class="ml-2 hover:text-blue-600 dark:hover:text-blue-400">
+                    <button onclick="clearSearchFilter()" class="ml-2 hover:text-brand-600 dark:hover:text-brand-400">
                         <i class="fas fa-times"></i>
                     </button>
                 </span>

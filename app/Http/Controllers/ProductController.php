@@ -170,7 +170,7 @@ class ProductController extends Controller
     public function show(Product $product)
     {
         // 👇 PERMISSION CHECK
-        $check = $this->checkRole(['admin', 'manager', 'stock_keeper', 'cashier']);
+        $check = $this->checkRole(['admin', 'manager', 'stock_keeper']);
         if ($check !== true) return $check;
 
         $product->load('category');

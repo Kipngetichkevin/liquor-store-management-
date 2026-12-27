@@ -25,6 +25,7 @@ class Product extends Model
         'image',
         'stock_quantity',
         'min_stock_level',
+        'sort_order',
         'created_by',
         'updated_by',
     ];

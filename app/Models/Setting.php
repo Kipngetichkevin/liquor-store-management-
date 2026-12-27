@@ -28,6 +28,12 @@ class Setting extends Model
         }
     }
 
+    /** The name on receipts, the sign-in page and the top bar. */
+    public static function shop(): string
+    {
+        return static::read('shop_name') ?: 'Liquor Store';
+    }
+
     public static function store(string $name, ?string $value): void
     {
         static::updateOrCreate(['name' => $name], ['value' => blank($value) ? null : Crypt::encryptString($value)]);

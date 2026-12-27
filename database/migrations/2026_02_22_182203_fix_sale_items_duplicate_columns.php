@@ -8,17 +8,11 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Check if subtotal column exists and drop it if it does
-        if (Schema::hasColumn('sale_items', 'subtotal')) {
+        if (!Schema::hasColumn('sale_items', 'subtotal')) {
             Schema::table('sale_items', function (Blueprint $table) {
-                $table->dropColumn('subtotal');
+                $table->decimal('subtotal', 12, 2)->default(0)->after('unit_price');
             });
         }
-        
-        // Add the column back properly
-        Schema::table('sale_items', function (Blueprint $table) {
-            $table->decimal('subtotal', 12, 2)->default(0)->after('unit_price');
-        });
     }
 
     public function down(): void

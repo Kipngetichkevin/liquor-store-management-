@@ -36,7 +36,7 @@
             </div>
 
             <div class="mt-6">
-                <a href="{{ route('inventory.adjust.form', $product) }}" class="w-full flex items-center justify-center p-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                <a href="{{ route('inventory.adjust.form', $product) }}" class="w-full flex items-center justify-center p-3 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                     <i class="fas fa-balance-scale mr-2"></i> Adjust Stock
                 </a>
             </div>
@@ -98,7 +98,7 @@
                     <div class="text-center py-12">
                         <i class="fas fa-history text-6xl text-gray-300 dark:text-gray-600 mb-4"></i>
                         <p class="text-gray-500 dark:text-gray-400">No stock movements recorded yet.</p>
-                        <a href="{{ route('inventory.adjust.form', $product) }}" class="inline-flex items-center mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                        <a href="{{ route('inventory.adjust.form', $product) }}" class="inline-flex items-center mt-4 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                             <i class="fas fa-plus mr-2"></i> Add Stock Movement
                         </a>
                     </div>

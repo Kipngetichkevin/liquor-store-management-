@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\DailySheet;
 use App\Models\Product;
 use App\Models\Sale;
 use App\Models\Setting;
@@ -61,7 +62,7 @@ class GoogleSheet
     {
         DB::transaction(function () {
             DB::table('sheet_changes')->delete();
-            foreach (['sale' => 'sales', 'movement' => 'stock_movements'] as $type => $table) {
+            foreach (['day' => 'daily_sheets', 'sale' => 'sales', 'movement' => 'stock_movements'] as $type => $table) {
                 DB::table('sheet_changes')->insertUsing(
                     ['type', 'record_id', 'version', 'created_at'],
                     DB::table($table)->select(DB::raw("'$type'"), 'id', DB::raw('1'), DB::raw(DB::getPdo()->quote(now()->toDateTimeString())))->orderBy('id'),
@@ -84,7 +85,7 @@ class GoogleSheet
         }
 
         try {
-            for ($sent = 0; $batches-- > 0 && ($changes = DB::table('sheet_changes')->orderBy('id')->limit(self::BATCH)->get())->isNotEmpty(); $sent += $changes->count()) {
+            for ($sent = 0; $batches-- > 0 && ($changes = $this->next())->isNotEmpty(); $sent += $changes->count()) {
                 $this->send($this->tabs($changes));
                 foreach ($changes as $change) {
                     // Changed again while it was being sent? Then it stays for the next round.
@@ -101,6 +102,15 @@ class GoogleSheet
         } finally {
             $lock->release();
         }
+    }
+
+    /** A day has a row for every product, so only a few days go at a time. */
+    private function next(): Collection
+    {
+        $changes = DB::table('sheet_changes')->orderBy('id')->limit(self::BATCH)->get();
+        $days = $changes->where('type', 'day')->take(3)->pluck('id');
+
+        return $changes->filter(fn ($change) => $change->type !== 'day' || $days->contains($change->id))->values();
     }
 
     /** With no tabs it only checks the connection. */
@@ -134,18 +144,40 @@ class GoogleSheet
         $sales = Sale::with(['user' => fn ($q) => $q->withTrashed(), 'items.product' => $product])->findMany($ids('sale'));
         if ($sales->isNotEmpty()) {
             $tabs[] = $this->daily($sales->map(fn ($sale) => $sale->created_at->toDateString())->unique());
-            $tabs[] = $this->tab('Sales', ['Invoice', 'Date', 'Cashier', 'Items', 'Discount', 'Tax', 'Total', 'Paid by', 'M-Pesa code', 'Status', 'Notes'],
+            $tabs[] = $this->tab('Till sales', ['Invoice', 'Date', 'Cashier', 'Items', 'Discount', 'Tax', 'Total', 'Paid by', 'M-Pesa code', 'Status', 'Notes'],
                 $sales->map(fn ($sale) => [
                     $sale->invoice_number, $sale->created_at->format('Y-m-d H:i'), $sale->user->name ?? '',
                     $sale->items->map(fn ($item) => $item->quantity.' x '.($item->product->name ?? 'Removed product'))->join(', '),
                     (float) $sale->discount_amount, (float) $sale->tax_amount, (float) $sale->total_amount,
                     $sale->payment_label, (string) $sale->mpesa_receipt, ucfirst($sale->status), (string) $sale->notes,
                 ]));
-            $tabs[] = $this->tab('Items sold', ['No.', 'Date', 'Invoice', 'Product', 'Quantity', 'Total', 'Status'],
+            $tabs[] = $this->tab('Till items', ['No.', 'Date', 'Invoice', 'Product', 'Quantity', 'Total', 'Status'],
                 $sales->flatMap(fn ($sale) => $sale->items->map(fn ($item) => [
                     (string) $item->id, $sale->created_at->format('Y-m-d H:i'), $sale->invoice_number, $item->product->name ?? 'Removed product',
                     (int) $item->quantity, (float) $item->total_price, ucfirst($sale->status),
                 ])));
+        }
+
+        $days = DailySheet::with(['attendant' => fn ($q) => $q->withTrashed(), 'expenses', 'creditTransactions.customer', 'items.product'])->findMany($ids('day'));
+        if ($days->isNotEmpty()) {
+            $tabs[] = $this->tab('Daily sheets', ['Day', 'Attendant', 'Sales', 'Gross profit', 'Expenses', 'Net profit', 'Given on credit', 'Debts paid', 'Expected money', 'M-Pesa till', 'Cash', 'Short (+) or over (-)', 'Reason', 'Missing stock', 'Expense details', 'Credit details', 'Notes', 'Status'],
+                $days->map(fn ($day) => [
+                    $day->sheet_date->toDateString(), $day->attendant->name ?? '', (float) $day->total_sales, (float) $day->gross_profit,
+                    (float) $day->expenses_total, $day->net_profit, (float) $day->credit_given, (float) $day->credit_received, (float) $day->expected_money,
+                    $day->till_amount === null ? '' : (float) $day->till_amount, $day->cash_amount === null ? '' : (float) $day->cash_amount,
+                    $day->till_amount === null && $day->cash_amount === null ? '' : (float) $day->shortage, (string) $day->shortage_reason, (float) $day->missing_value,
+                    $day->expenses->map(fn ($e) => $e->category_label.' '.(float) $e->amount)->join(', '),
+                    $day->creditTransactions->map(fn ($c) => ($c->customer->name ?? 'Removed customer').($c->type === 'credit' ? ' owes ' : ' paid ').(float) $c->amount)->join(', '),
+                    (string) $day->notes, ucfirst($day->status),
+                ]));
+            // The product rows are sent once the day is completed.
+            $rows = $days->filter->isClosed()->flatMap(fn ($day) => $day->items->map(fn ($item) => [
+                $day->sheet_date->toDateString().' / '.$item->product_id, $day->sheet_date->toDateString(), $item->product->name ?? 'Removed product', $item->opening_qty,
+                $item->added_qty, $item->other_qty, $item->sold_qty, (int) $item->closing_qty, $item->variance_qty === null ? '' : $item->variance_qty, (float) $item->amount, (float) $item->profit, (string) $item->note,
+            ]));
+            if ($rows->isNotEmpty()) {
+                $tabs[] = $this->tab('Daily stock', ['No.', 'Day', 'Product', 'Opening', 'Added', 'Other changes', 'Sold', 'Closing', 'Missing (-)', 'Amount', 'Profit', 'Note'], $rows);
+            }
         }
 
         $movements = StockMovement::with(['user' => fn ($q) => $q->withTrashed(), 'product' => $product])->findMany($ids('movement'));
@@ -171,7 +203,7 @@ class GoogleSheet
 
     private function daily(Collection $days): array
     {
-        return $this->tab('Daily totals', ['Day', 'Sales', 'Total', 'Cash', 'M-Pesa', 'Card', 'Credit', 'Tax', 'Profit'], $days->map(function ($day) {
+        return $this->tab('Till totals', ['Day', 'Sales', 'Total', 'Cash', 'M-Pesa', 'Card', 'Credit', 'Tax', 'Profit'], $days->map(function ($day) {
             $row = Sale::withCost()->where('sales.status', 'completed')
                 ->whereBetween('sales.created_at', [$day, Carbon::parse($day)->endOfDay()])
                 ->selectRaw('COUNT(*) as n, SUM(total_amount) as total, SUM(tax_amount) as tax, '.Sale::PROFIT_SQL.' as profit, '

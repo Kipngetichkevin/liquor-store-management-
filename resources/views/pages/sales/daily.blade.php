@@ -12,8 +12,8 @@
         <form method="GET" action="{{ route('sales.daily') }}" class="flex items-center space-x-4">
             <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Select Date:</label>
             <input type="date" name="date" value="{{ $date }}" 
-                   class="rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-blue-500 focus:ring-blue-500">
-            <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                   class="rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white shadow-sm focus:border-brand-500 focus:ring-brand-500">
+            <button type="submit" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                 View Report
             </button>
             <a href="{{ route('sales.daily') }}?date={{ now()->format('Y-m-d') }}" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-white rounded-lg transition shadow">
@@ -38,7 +38,7 @@
         </div>
         <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 p-6">
             <p class="text-sm text-gray-500 dark:text-gray-400 mb-1">Average Sale</p>
-            <p class="text-3xl font-bold text-blue-600 dark:text-blue-400">
+            <p class="text-3xl font-bold text-brand-600 dark:text-brand-400">
                 KSh {{ $summary['total_sales'] > 0 ? number_format($summary['total_revenue'] / $summary['total_sales'], 2) : 0 }}
             </p>
         </div>
@@ -126,7 +126,7 @@
                                 <td class="px-6 py-4">{{ $sale->payment_label }}</td>
                                 <td class="px-6 py-4 font-medium">KSh {{ number_format($sale->total_amount, 2) }}</td>
                                 <td class="px-6 py-4">
-                                    <a href="{{ route('sales.show', $sale) }}" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300">
+                                    <a href="{{ route('sales.show', $sale) }}" class="text-brand-600 hover:text-brand-900 dark:text-brand-400 dark:hover:text-brand-300">
                                         <i class="fas fa-eye"></i>
                                     </a>
                                 </td>

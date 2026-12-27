@@ -130,7 +130,7 @@
                 @if($purchaseOrder->status == 'draft')
                     <form action="{{ route('purchase-orders.mark-ordered', $purchaseOrder) }}" method="POST" class="inline">
                         @csrf
-                        <button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition shadow">
+                        <button type="submit" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition shadow">
                             <i class="fas fa-check mr-2"></i> Mark as Ordered
                         </button>
                     </form>
@@ -168,7 +168,7 @@
                 </div>
                 <div class="flex justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
                     <span class="text-gray-600 dark:text-gray-400">Order Total:</span>
-                    <span class="text-xl font-bold text-blue-600 dark:text-blue-400">{{ number_format($purchaseOrder->total, 2) }}</span>
+                    <span class="text-xl font-bold text-brand-600 dark:text-brand-400">{{ number_format($purchaseOrder->total, 2) }}</span>
                 </div>
             </div>
         </div>

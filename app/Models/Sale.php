@@ -24,6 +24,7 @@ class Sale extends Model
         'payment_reference',
         'payment_status',
         'mpesa_receipt',
+        'daily_sheet_id',
         'status',
         'notes',
     ];
@@ -53,6 +54,11 @@ class Sale extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function dailySheet()
+    {
+        return $this->belongsTo(DailySheet::class);
     }
 
     /**

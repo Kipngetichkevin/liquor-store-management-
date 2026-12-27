@@ -65,6 +65,25 @@ class Customer extends Model
     }
 
     /**
+     * Debts (credit given) and repayments for this customer.
+     */
+    public function creditTransactions()
+    {
+        return $this->hasMany(CreditTransaction::class);
+    }
+
+    /**
+     * Amount the customer still owes: credit given minus payments received.
+     */
+    public function getCreditBalanceAttribute(): float
+    {
+        $credit = (float) $this->creditTransactions()->where('type', CreditTransaction::TYPE_CREDIT)->sum('amount');
+        $paid = (float) $this->creditTransactions()->where('type', CreditTransaction::TYPE_PAYMENT)->sum('amount');
+
+        return round($credit - $paid, 2);
+    }
+
+    /**
      * Get the user who created this customer.
      */
     public function creator()
